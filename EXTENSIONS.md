@@ -9,7 +9,7 @@ Ubuntu 26.04 · GNOME Shell 50.1 · recorded 2026-12-12
 | Blur-my-Shell (`blur-my-shell@aunetx`) | v78 | Active | Liquid Glass on panel/dock/overview (see `apply-v16-*.sh` for the dialog fix: popup `override-background=false`, `pipeline_default` for popups incl. dialogs; app blur whitelist = Ptyxis only) |
 | Dash-to-Dock (`dash-to-dock@micxgx.gmail.com`) | v111 | Active | Bottom floating dock, 32px icons, translucent navy (`background-opacity 0.35`) |
 | Just Perfection (`just-perfection-desktop@just-perfection`) | v38 | Active | Panel 26px tight padding, window-maximized-on-create, overview window captions off |
-| Rounded Window Corners Reborn (`rounded-window-corners@fxgn`) | v25 | Active | 6px window corners; per-app clip entry for OpenCode kept at top=1 (no clip) |
+| Rounded Window Corners Reborn (`rounded-window-corners@fxgn`) | v25 | **Disabled/removed from enabled list** (2026-12-12, user request: no more rounded corners) | Files remain on disk but inactive; windows use theme-native corners. Re-enable: `gnome-extensions enable rounded-window-corners@fxgn` |
 | Hide Top Bar (`hidetopbar@mathieu.bidon.ca`) | local build | Active | Panel autohide: intellihide + active-window + mouse-edge reveal. Source: gitlab.com/tuxor1337/hidetopbar (no EGO package needed — built zipped manually, see apply history) |
 | Simple Pleasures (`simplepleasures@somepaulo.github.io`) | v1.2.0 | Active | `hide-window-titlebars=always`, window buttons in panel (`yaru` theme, always), panel title `never`, app-menu button off |
 | Revived Media Controls (`mediacontrols@GitPowerInc.github.com`) | v5 | Active | Now-playing controls in panel center (only while playing) |
