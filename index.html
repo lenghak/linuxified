@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hyprland Look → Ubuntu GNOME Chooser</title>
+<style>
+:root{--orange:#fc8654;--amber:#ff9e64;--gold:#fcc149;--navy:#0a0c25;--surface:#14172e;--text:#f5ece6}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,sans-serif;background:#070814;color:var(--text)}
+header{padding:28px 28px 8px} h1{font-size:28px;margin:0 0 8px} h1 .o{color:var(--orange)}
+.sub{opacity:.75;max-width:900px;line-height:1.5} code{background:#1d2148;padding:2px 6px;border-radius:6px}
+section{padding:18px 28px} h2{font-size:21px;margin:8px 0 4px} h2 span{color:var(--orange)}
+.note{opacity:.7;font-size:13px;margin:0 0 14px;max-width:920px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+.card{background:#11142b;border:1px solid #2a2f5e;border-radius:14px;overflow:hidden;cursor:pointer;transition:.15s}
+.card:hover{border-color:#5a62b8;transform:translateY(-2px)} .card.selected{border-color:var(--orange);box-shadow:0 0 0 2px var(--orange) inset}
+.card .body{padding:14px 16px} .card h3{margin:0 0 6px;font-size:16px} .card p{margin:0 0 8px;font-size:13px;line-height:1.5;opacity:.85}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:999px;background:#2a2f5e;margin-bottom:8px}
+.tag.rec{background:var(--orange);color:#231005} .tag.risk{background:#ffb020;color:#231005} .tag.safe{background:#2e7d52;color:white}
+.also{font-size:12px;opacity:.75;line-height:1.5} .also b{color:var(--gold);opacity:1}
+.screen{height:190px;background:url(assets/wallpaper.jpg) center/cover;position:relative;overflow:hidden}
+.glass{background:rgba(20,16,38,.42);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:11px}
+.bar-full{position:absolute;top:0;left:0;right:0;height:26px;display:flex;justify-content:space-between;align-items:center;padding:0 10px}
+.pills{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;gap:8px}
+.pill{border-radius:999px;padding:5px 10px}
+.bar-float{position:absolute;top:8px;left:24px;right:24px;height:26px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;padding:0 10px}
+.bar-center{position:absolute;top:8px;left:50%;transform:translateX(-50%);height:26px;border-radius:999px;display:flex;gap:14px;align-items:center;padding:0 14px}
+.dock{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:7px;padding:8px 10px;border-radius:12px;align-items:center}
+.dock.nobg{background:transparent;border:none;backdrop-filter:none}
+.dock .ic{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#3a3f7a,#fc8654);display:grid;place-items:center;font-size:13px}
+.dock .ic.a{background:linear-gradient(135deg,#fcc149,#b5533c)} .dock .ic.b{background:linear-gradient(135deg,#713d54,#2a2f5e)}
+.dock .ic.c{background:linear-gradient(135deg,#0a0c25,#fc8654)} .dock .ic.d{background:linear-gradient(135deg,#ffe0b8,#713d54)}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--orange);margin:3px auto 0}
+.win{position:absolute;left:26px;top:52px;right:26px;bottom:52px;background:rgba(16,14,34,.66);backdrop-filter:blur(8px);border:1.5px solid var(--amber);padding:10px 12px;font-size:12px}
+.r0{border-radius:0}.r3{border-radius:3px}.r6{border-radius:6px}.r8{border-radius:8px}.r12{border-radius:12px}.r18{border-radius:18px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.swatch{flex:1;min-width:110px;padding:12px;border-radius:10px;color:#111;font-size:12px;font-weight:700}
+.swatch small{display:block;font-weight:500;opacity:.8;margin-top:3px}
+a{color:var(--gold)} li{margin:7px 0;line-height:1.5;font-size:14px}
+#summary{position:sticky;bottom:0;background:#0d1026f2;backdrop-filter:blur(12px);border-top:1px solid #2a2f5e;padding:14px 28px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+#code{font-size:18px;font-weight:800;color:var(--orange);letter-spacing:.05em}
+button{background:var(--orange);border:0;border-radius:9px;padding:10px 16px;font-weight:800;cursor:pointer;color:#231005}
+.pick{font-size:12px;font-weight:800;color:var(--orange)}
+input[type=text]{width:220px;padding:10px;border-radius:9px;border:1px solid #2a2f5e;background:#11142b;color:white}
+table{border-collapse:collapse;width:100%;font-size:13px} td,th{border:1px solid #2a2f5e;padding:8px 10px;text-align:left} th{background:#1a1e40}
+</style>
+</head>
+<body>
+<header>
+<h1>⛩️ Pure <span class="o">Hyprland</span> look → your Ubuntu GNOME</h1>
+<p class="sub">References below are <b>pure Hyprland only</b> (Waybar / nwg-dock-hyprland / Hyprlock / Rofi) — no GNOME-hybrid screenshots.
+Each card shows a CSS mockup on <b>your sunset wallpaper</b> + the GNOME tool that copies it. Click a card in each section, then tell me the code at the bottom (e.g. <code>A1 B1 C1 D2 E1</code>).</p>
+<p class="sub">Your system: <b>Ubuntu 26.04 · GNOME 50.1</b> · wallpaper palette extracted: sunset orange <code>#FC8654</code> · gold <code>#FCC149</code> · deep navy <code>#0A0C25</code> · mauve <code>#713D54</code>.
+Already installed: Blur-my-Shell v78, Dash-to-Dock v111, Rounded Window Corners, Just Perfection. Currently: dock LEFT 48px, Yaru-dark + Reversal-dark icons.</p>
+</header>
+
+<section>
+<h2>🎯 My recommended combo (safe on GNOME 50)</h2>
+<div class="card selected" style="cursor:default"><div class="body">
+<p style="font-size:15px"><b>✅ APPLIED: A4 + B1 + C1 + D2 (6px) + E1 + F + G + H</b> — Center-clock glass top bar that hides when an app is in use, small floating bottom glass dock (32px), Liquid-Glass blur everywhere, 6px corners, Orchis Orange Dark, Colloid-Orange-Dark icons, Bibata-Amber cursor. <b>Log out &amp; back in once</b> to activate the newly installed extensions (Wayland requirement). Rollback: <code>dconf load / &lt; backup/dconf-before-apply.txt</code> + set gtk-theme back to Yaru-dark.</p>
+</div></div>
+</section>
+
+<section>
+<h2><span>1</span> · Top bar — Hyprland Waybar styles</h2>
+<p class="note">Hyprland originals: <a href="https://github.com/mylinuxforwork/dotfiles">ML4W (glass / modern / glass-center themes)</a> · <a href="https://github.com/typing-words/arch-melon">arch-melon (orange pills, #FF9E64)</a> · <a href="https://github.com/JaKooLit/Hyprland-Dots/wiki/Gallery">JaKooLit Gallery (50+ Waybar styles)</a> · <a href="https://github.com/gsedory99/omarchy-glass-dotfiles">Omarchy Glass (transparent Waybar 55% + blur)</a></p>
+<div class="grid">
+
+<div class="card pickable" data-group="A" data-code="A1"><div class="screen">
+<div class="bar-full glass"><span>◆ Activities&nbsp; 1 2 3</span><span style="color:var(--amber);font-weight:800">14:05</span><span>🔊 🛜 🔋 82%</span></div>
+<div class="win r6">Full-width thin glass bar, edge-to-edge like ML4W-Glass / Omarchy-Glass Waybar</div></div>
+<div class="body"><span class="tag rec">A1 · SAFE · RECOMMENDED</span><h3>Full-width glass bar</h3>
+<p>Thin bar glued to top edge, wallpaper blurred behind it. No gap, no floating.</p>
+<p class="also"><b>GNOME:</b> stock panel + <b>Blur-my-Shell → Panel blur</b> (Liquid Glass pipeline) + Orchis-Orange-Dark shell theme (needs <b>User Themes</b> ext — not installed yet) + Just Perfection panel padding. Height slimmed via theme.</p></div></div>
+
+<div class="card pickable" data-group="A" data-code="A2"><div class="screen">
+<div class="pills"><span class="pill glass">1 <b style="color:var(--amber)">2</b> 3</span><span class="pill glass" style="color:var(--amber);font-weight:800">Sat 14:05</span><span class="pill glass">🔊 🔋</span></div>
+<div class="win r8">Separate floating pills — nothing sits on a solid bar</div></div>
+<div class="body"><span class="tag risk">A2 · CUSTOM CSS</span><h3>Floating pills / islands</h3>
+<p>arch-melon style: every module its own capsule floating over wallpaper, active workspace = orange pill.</p>
+<p class="also"><b>GNOME:</b> no stock way — needs custom shell CSS making each panel-button group a blurred capsule (theme override), <i>or</i> the manual <b>Liquid Glass</b> extension (GitHub, not on EGO yet). Most work, most Hyprland-authentic.</p></div></div>
+
+<div class="card pickable" data-group="A" data-code="A3"><div class="screen">
+<div class="bar-float glass"><span>◆ 1 2 3</span><span style="color:var(--amber);font-weight:800">14:05</span><span>🔊 🔋</span></div>
+<div class="win r6">One floating rounded bar with gaps on the sides</div></div>
+<div class="body"><span class="tag risk">A3 · RISKY ON GNOME 50</span><h3>Floating single bar</h3>
+<p>JaKooLit “Default Laptop” / ML4W-Modern: one bar, margin-top 8px, small radius.</p>
+<p class="also"><b>GNOME:</b> Orchis default (non-compact) floating panel style is the safest route. <b>Dynamic Panel</b> looks perfect but EGO build only goes to GNOME 49 — skip on your 50.1 unless testing GitHub builds.</p></div></div>
+
+<div class="card pickable" data-group="A" data-code="A4"><div class="screen">
+<div class="pills"><span class="pill glass">◆ 1 2 3</span><span class="pill glass" style="color:var(--amber);font-weight:800">14:05</span><span class="pill glass">🔊 🛜 🔋</span></div>
+<div class="win r6">Left / center-clock / right islands (ML4W glass-center)</div></div>
+<div class="body"><span class="tag safe">A4 · SAFE VARIANT</span><h3>Centered clock island</h3>
+<p>ML4W Glass-Center layout: workspaces left, big clock center, tray right — but on one full-width glass bar.</p>
+<p class="also"><b>GNOME:</b> same as A1; GNOME clock is already centered. Just theme + blur. Easy win.</p></div></div>
+
+</div></section>
+
+<section>
+<h2><span>2</span> · Dock — small, bottom, blur-glass</h2>
+<p class="note">Hyprland originals: <a href="https://github.com/nwg-piotr/nwg-dock-hyprland">nwg-dock-hyprland</a> (bottom, giass themes in ML4W: <code>~/.config/nwg-dock-hyprland/themes/glass</code>) · Omarchy-Glass auto-hide dock. Icon sizes in Hyprland rices: 28–32px.</p>
+<div class="grid">
+
+<div class="card pickable" data-group="B" data-code="B1"><div class="screen">
+<div class="win r6">Desktop</div>
+<div class="dock glass"><span class="ic">🌐</span><span class="ic a">📁</span><span class="ic b">🎵</span><span class="ic c">💻</span><span class="ic d">⚙️</span></div></div>
+<div class="body"><span class="tag rec">B1 · SAFE · RECOMMENDED</span><h3>Small floating glass pill dock</h3>
+<p>Centered at bottom, <b>32px icons</b>, dark translucent bg (~25–35% opacity) + blur behind, orange running dots. Shrinks to content width.</p>
+<p class="also"><b>GNOME:</b> Dash-to-Dock: <code>dock-position=BOTTOM, extend-height=false, dash-max-icon-size=32, transparency-mode=FIXED, background-opacity≈0.3, bg #14172E-ish navy</code> + <b>Blur-my-Shell → Dash blur</b>. You already have both extensions — currently yours is LEFT/48px, this is a settings change.</p></div></div>
+
+<div class="card pickable" data-group="B" data-code="B2"><div class="screen">
+<div class="win r6">Desktop</div>
+<div class="dock nobg"><span class="ic">🌐</span><span class="ic a">📁</span><span class="ic b">🎵</span><span class="ic c">💻</span><span class="ic d">⚙️</span></div></div>
+<div class="body"><span class="tag safe">B2 · SAFE</span><h3>Icons-only, no dock background</h3>
+<p>nwg-dock “transparent” theme: only icons float over wallpaper, blur optional behind icons.</p>
+<p class="also"><b>GNOME:</b> Dash-to-Dock background-opacity 0 + Blur-my-Shell static blur on dash. Cleanest look, icons can clash on busy wallpaper areas.</p></div></div>
+
+<div class="card pickable" data-group="B" data-code="B3"><div class="screen">
+<div class="win r6">Desktop — dock hides until you touch the bottom edge, then slides up</div>
+<div class="dock glass" style="opacity:.55"><span class="ic">🌐</span><span class="ic a">📁</span><span class="ic b">🎵</span><span class="ic c">💻</span></div></div>
+<div class="body"><span class="tag safe">B3 · SAFE</span><h3>Auto-hide dock</h3>
+<p>Omarchy/nwg style: dock appears on bottom-edge hover, disappears after you leave. Maximum wallpaper.</p>
+<p class="also"><b>GNOME:</b> Dash-to-Dock <code>autohide=true, intellihide=true, dock-fixed=false</code>. Combine with B1 glass styling.</p></div></div>
+
+</div></section>
+
+<section>
+<h2><span>3</span> · Glass shells — every surface frosted</h2>
+<p class="note">Hyprland mechanism: <code>decoration.blur { size=8 passes=2–4 }</code> + layer rules <code>blur, waybar / rofi / hyprlock</code>. GNOME equivalent is Blur-my-Shell pipelines per surface: panel, dock, overview, popups/menus, lock screen, app windows.</p>
+<div class="grid">
+
+<div class="card pickable" data-group="C" data-code="C1"><div class="screen">
+<div class="bar-full glass"><span>◆</span><span>14:05</span><span>🔋</span></div>
+<div class="win r12">Menu / quick-settings with Liquid Glass edge highlight</div>
+<div class="dock glass"><span class="ic">🌐</span><span class="ic a">📁</span><span class="ic b">🎵</span></div></div>
+<div class="body"><span class="tag rec">C1 · RECOMMENDED</span><h3>Blur-my-Shell “Liquid Glass” pipeline</h3>
+<p>Refraction-style glass with bright edge — closest GNOME gets to Hyprland layer-blur + glass themes. Apply to panel + dock + popups + overview + lockscreen.</p>
+<p class="also"><b>GNOME:</b> already installed v78 (GNOME 46–51). Per-surface corner radius can be set.</p></div></div>
+
+<div class="card pickable" data-group="C" data-code="C2"><div class="screen">
+<div class="bar-full glass"><span>◆</span><span>14:05</span><span>🔋</span></div>
+<div class="win r8" style="backdrop-filter:blur(18px)">Plain frosted glass — soft, even blur everywhere</div></div>
+<div class="body"><span class="tag safe">C2 · SAFE / CHEAPEST GPU</span><h3>Plain frosted blur (default pipeline)</h3>
+<p>ML4W-default / JaKooLit-Translucent feel: uniform blur, sigma ≈ 30, brightness ≈ 0.6. Static blur (wallpaper copy) costs almost nothing.</p>
+<p class="also"><b>GNOME:</b> Blur-my-Shell default pipeline, static for panel/dock if laptop GPU is weak.</p></div></div>
+
+<div class="card pickable" data-group="C" data-code="C3"><div class="screen">
+<div class="win r12" style="background:linear-gradient(135deg,rgba(252,134,84,.35),rgba(113,61,84,.35));backdrop-filter:blur(12px)">Vapor Glass — tinted, wavy, more stylized</div></div>
+<div class="body"><span class="tag safe">C3 · STYLED</span><h3>Blur-my-Shell “Vapor Glass” pipeline</h3>
+<p>Color-tinted glass; can pick up your sunset mauve/orange. More artificial than C1/C2.</p>
+<p class="also"><b>GNOME:</b> same extension, different pipeline choice.</p></div></div>
+
+<div class="card pickable" data-group="C" data-code="C4"><div class="screen">
+<div class="win r18" style="border-radius:22px">Strong refraction glass (macOS-“liquid” style)</div></div>
+<div class="body"><span class="tag risk">C4 · MANUAL INSTALL</span><h3>Liquid Glass extension (ryohsuke1231)</h3>
+<p>Real refraction on top bar (1 pill / 3 pills / centered pill), dock, menus, windows. Submitted to EGO but <b>not yet published</b> — manual GitHub install, conflict-switch with Blur-my-Shell built in. GNOME 50 unproven.</p>
+<p class="also"><b>Only pick if</b> you want the strongest glass and accept tinkering.</p></div></div>
+
+</div></section>
+
+<section>
+<h2><span>4</span> · Corners — sharp to small-rounded</h2>
+<p class="note">Hyprland: <code>rounding = 0</code> sharp · <code>3</code> Taikami · <code>6–8</code> most rices (arch-melon windows 8px) · <code>12</code> Omarchy-Glass. You said sharp/small preferred.</p>
+<div class="grid">
+<div class="card pickable" data-group="D" data-code="D1"><div class="screen"><div class="win r0">0–2px — sharp</div></div>
+<div class="body"><span class="tag">D1 · SHARP</span><h3>Sharp 0–2px</h3><p>Brutalist Hyprland. GNOME: Rounded Window Corners radius 0–2 (or disable it), Orchis <code>--round 2</code>.</p></div></div>
+
+<div class="card pickable" data-group="D" data-code="D2"><div class="screen"><div class="win r6" style="border-color:var(--orange)">6px — small rounded</div></div>
+<div class="body"><span class="tag rec">D2 · RECOMMENDED</span><h3>Small rounded 6px</h3><p>Sweet spot: clearly not balloon-GNOME (12px default), still friendly. GNOME: Rounded Window Corners = 6 (already installed), Orchis <code>--round 6</code>, Blur-my-Shell popup radius 8–12.</p></div></div>
+
+<div class="card pickable" data-group="D" data-code="D3"><div class="screen"><div class="win r12">12px — soft</div></div>
+<div class="body"><span class="tag">D3 · SOFT</span><h3>Soft 12px</h3><p>Omarchy-Glass / stock GNOME feel. Pick only if 6px still feels sharp to you.</p></div></div>
+</div></section>
+
+<section>
+<h2><span>5</span> · Orange — from your wallpaper</h2>
+<div class="swatches">
+<div class="swatch" style="background:#fc8654">#FC8654<small>your sunset · main accent</small></div>
+<div class="swatch" style="background:#ff9e64">#FF9E64<small>arch-melon Hyprland accent — near-identical</small></div>
+<div class="swatch" style="background:#fcc149">#FCC149<small>gold · secondary / warnings</small></div>
+<div class="swatch" style="background:#0a0c25;color:#fff">#0A0C25<small>deep navy · dock/panel tint base</small></div>
+<div class="swatch" style="background:#713d54;color:#fff">#713D54<small>mauve · shadow tint in glass</small></div>
+</div>
+<div class="grid" style="margin-top:16px">
+<div class="card pickable" data-group="E" data-code="E1"><div class="body"><span class="tag rec">E1 · RECOMMENDED</span><h3>Orchis Orange Dark, compact size, 6px round</h3>
+<p>Material dark theme, orange accents, translucent floating panel option, <code>--round 6</code>. Install from latest master (GNOME 50 fixes landed Jul 2026) with <code>--tweaks submenu dock</code> — submenu tweak fixes the GNOME 50.1 white power-menu bug. Needs User Themes extension for the shell part.</p>
+<p class="also">Icons: keep <b>Reversal-dark</b> (already yours) or switch <b>Papirus-Dark + orange folders</b> (arch-melon style). Cursor: <b>Bibata-Modern-Amber</b>.</p></div></div>
+
+<div class="card pickable" data-group="E" data-code="E2"><div class="body"><span class="tag safe">E2 · LIGHTER</span><h3>Keep Yaru-dark + orange system accent only</h3>
+<p>No theme swap: Settings → Appearance accent = Orange, keep Yaru-dark + Reversal-dark, rely on Blur-my-Shell + dock settings for the look. Least breakage risk on GNOME 50, less Hyprland.</p></div></div>
+
+<div class="card pickable" data-group="E" data-code="E3"><div class="body"><span class="tag safe">E3 · ALT THEME</span><h3>Colloid Orange Dark</h3>
+<p>vinceliuice’s other theme: rounder/flatter than Orchis, orange variant, floating panel tweak available. If you prefer its screenshots over Orchis.</p></div></div>
+</div></section>
+
+<section>
+<h2>🧰 Tool map (Hyprland → GNOME)</h2>
+<table>
+<tr><th>Hyprland piece</th><th>What it does visually</th><th>Your GNOME equivalent</th><th>Status on 26.04 / GNOME 50.1</th></tr>
+<tr><td>Waybar (glass/modern)</td><td>top bar</td><td>Stock panel + Blur-my-Shell panel + Orchis shell theme (+ User Themes)</td><td>✅ v78 supports 50</td></tr>
+<tr><td>nwg-dock-hyprland (glass)</td><td>bottom dock</td><td>Dash-to-Dock (bottom, 32px, fixed transp.) + Blur-my-Shell dash</td><td>✅ v111 supports 50, installed</td></tr>
+<tr><td>Hyprland blur layer rules</td><td>glass on bar/menus/lock</td><td>Blur-my-Shell pipelines (panel/dock/overview/popups/lockscreen/apps)</td><td>✅ installed</td></tr>
+<tr><td>rounding = 6–8, borders</td><td>small corners, orange focus</td><td>Rounded Window Corners Reborn (6px) + Orchis --round 6</td><td>✅ installed (radius unset)</td></tr>
+<tr><td>Rofi / Walker launcher</td><td>app launcher glass</td><td>GNOME overview + Blur-my-Shell overview/appfolder blur</td><td>✅</td></tr>
+<tr><td>Hyprlock</td><td>blurred lock screen</td><td>Blur-my-Shell lockscreen blur (GNOME lock)</td><td>✅</td></tr>
+<tr><td>Matugen/Wallust wallpaper colors</td><td>auto palette</td><td>Fixed palette from your wallpaper (#FC8654) in Orchis/dock settings</td><td>manual, one-time</td></tr>
+<tr><td>—</td><td>floating top bar (KDE-style)</td><td>Dynamic Panel ext</td><td>❌ EGO only to GNOME 49</td></tr>
+</table>
+<p class="note" style="margin-top:12px">Tiling is ignored per your instruction — nothing here installs a tiling WM. GNOME stays GNOME; only the visuals change.</p>
+</section>
+
+<section>
+<h2>🔗 Open &amp; compare (pure Hyprland first)</h2>
+<ul>
+<li><a href="https://github.com/typing-words/arch-melon">arch-melon — Hyprland, orange #FF9E64, pills, 8px windows</a></li>
+<li><a href="https://github.com/mylinuxforwork/dotfiles">ML4W Dotfiles — Waybar glass/modern/glass-center + nwg-dock glass</a></li>
+<li><a href="https://github.com/JaKooLit/Hyprland-Dots/wiki/Gallery">JaKooLit Gallery — dozens of Waybar layouts/styles</a></li>
+<li><a href="https://github.com/gsedory99/omarchy-glass-dotfiles">Omarchy Glass — transparent Waybar, auto-hide glass dock, 12px</a></li>
+<li><a href="https://github.com/nwg-piotr/nwg-dock-hyprland">nwg-dock-hyprland — the Hyprland dock itself</a></li>
+<li>GNOME tools: <a href="https://extensions.gnome.org/extension/3193/blur-my-shell/">Blur my Shell</a> · <a href="https://extensions.gnome.org/extension/307/dash-to-dock/">Dash to Dock</a> · <a href="https://github.com/vinceliuice/Orchis-theme">Orchis (orange)</a> · <a href="https://github.com/ryohsuke1231/liquid-glass">Liquid Glass (manual)</a></li>
+</ul>
+</section>
+
+<section>
+<h2><span>F</span> · App title bars — disappear at all times ✅ applied</h2>
+<p class="note"><b>Simple Pleasures</b> (GNOME 49–51): <code>hide-window-titlebars='always'</code> writes a CSS block to <code>~/.config/gtk-3.0/gtk.css</code> + <code>gtk-4.0/gtk.css</code>; X11 apps via xprop. Window title + min/max/close move into the top bar (<code>show-window-title='always', show-window-buttons='always'</code>). Truth note: on Wayland the WM cannot remove CSD headerbars by itself — this CSS clip is the working method; app toolbars inside the headerbar (e.g. Files search) are also clipped, use keyboard/menu/panel instead. Move windows: <code>Alt+F7</code>, maximize: <code>Alt+F10</code>, close: <code>Alt+F4</code>.</p>
+</section>
+
+<section>
+<h2><span>G</span> · GNOME top bar — disappears when app in use ✅ applied</h2>
+<p class="note"><b>Hide Top Bar</b> (v129, GNOME 50 ✓): <code>enable-intellihide=true, mouse-sensitive=true</code> — panel slides away when a window takes its space, reappears when the pointer touches the top edge, always visible in Overview. Pair it with double-click on empty panel space (Simple Pleasures titlebar actions) to maximize.</p>
+</section>
+
+<section>
+<h2><span>H</span> · Top-bar widgets — fill the empty space ✅ applied</h2>
+<div class="grid">
+<div class="card" style="cursor:default"><div class="screen"><div class="pills"><span class="pill glass">Activities · ▦▦ ▢</span><span class="pill glass" style="color:var(--amber);font-weight:800">14:05</span><span class="pill glass">CPU 12% · RAM 44% · ↓2.1 MB/s</span></div><div class="win r6">Left: workspaces + window title · Center: media + clock · Right: Resource Monitor</div></div>
+<div class="body"><h3>Widget layout (Hyprland Waybar equivalent)</h3>
+<p class="also"><b>Left:</b> Activities + <b>Workspace Indicator</b> (previews, official GNOME) + window title/buttons (Simple Pleasures)<br>
+<b>Center:</b> <b>Revived Media Controls</b> (only while playing) + clock<br>
+<b>Right:</b> <b>Resource Monitor</b> CPU % · RAM % · net ↓↑ (auto-hide inactive iface) + clipboard icon + tray/system<br>
+<b>Also installed:</b> Clipboard Indicator (history in panel)<br>
+Optional later: Weather or Not (needs GNOME Weather app), Vitals (needs libgtop), Battery/Thermal in Resource Monitor.</p></div></div>
+</div></section>
+
+<section>
+<h2><span>I</span> · Icons — modern, Lucide-like ✅</h2>
+<p class="note">Active now: <b>Colloid-Orange-Dark</b> (vinceliuice, rounded flat, orange folders, matches Orchis). Also installed: <b>Espresso</b> — the actual <b>Lucide-based</b> Linux icon set (194 icons, mostly symbolic stroke icons, inherits Adwaita for the rest; switch in GNOME Tweaks → Icons to compare). Lucide/Tabler themselves are web icon libraries, not freedesktop themes — Espresso/Arcticons are the closest real ports. Other modern 2026 packs: Tela-Circle (orange, circular), Papirus-Dark (already on system, Hyprland-rice standard), Fluent, WhiteSur, Kora.</p>
+</section>
+
+<section>
+<h2><span>V2</span> · Feedback round applied ✅</h2>
+<p class="note"><b>Title bars completely gone:</b> strengthened GTK CSS now hides the <i>entire</i> headerbar (Simple Pleasures alone only hid the buttons) in <code>~/.config/gtk-3.0/gtk.css</code> + <code>gtk-4.0/gtk.css</code> — restart GTK apps to load it. <b>OpenCode</b> (Electron, unaffected by GTK CSS): the 44px compositor clip from v2 was <b>reverted in v3</b> — clipping only makes pixels transparent, the app still reserves the layout space, leaving exactly the empty gap band visible in the user's screenshot. Electron apps have no WM-level way to reclaim internal layout; <code>F11</code> fullscreen is the no-gap way to hide their tab/title strips. GTK collapse is now zero-height (<code>min-height:0</code> + negative margins on headerbar <i>and</i> windowhandle), and Hide Top Bar active-window mode is <b>on</b> (v4 correction: with it off, maximized windows below the panel never trigger intellihide and the panel sits there as a permanent transparent strip — active-window is the designed path for maximized apps). Tiled windows keep their tile geometry, so re-maximize/re-tile each pane once (<code>Super+Up</code> / <code>Super+Left/Right</code>) to flush it to the top edge after the panel slides away.<br>
+<b>Workspace indicator removed</b> from the top bar (extension disabled entirely).<br>
+<b>95% transparency:</b> dock background opacity <code>0.05</code>; Orchis panel + dash background patched to <code>rgba(10,12,37,0.05)</code> (was panel 65% black / dash 80% white). Needs one logout/login for the shell-theme part.<br>
+<i>Screenshot note: GNOME 50 blocks programmatic screenshots of the desktop (Mutter AccessDenied, even interactive) — drop me your own screenshot (Print key) if you want the 44px clip measured exactly.</i></p>
+
+<h3 style="margin:14px 0 8px">📏 Dock spacing — clean token recommendation (applied)</h3>
+<table>
+<tr><th>Token</th><th>Before (Orchis default, measured from theme CSS)</th><th>Now (1rem scale)</th></tr>
+<tr><td>Dock inline padding (ends)</td><td>10px</td><td><b>16px</b> = 1rem</td></tr>
+<tr><td>Dock block padding (top/bottom)</td><td>12px + 12px</td><td><b>8px</b> (dock height 56px → 48px)</td></tr>
+<tr><td>Gap from screen bottom edge</td><td>theme default ~0–4px</td><td><b>16px</b> = 1rem floating offset</td></tr>
+<tr><td>Icon-to-icon gap</td><td>4px (2px margins)</td><td><b>8px</b> (4px margins) — token scale 4/8/16</td></tr>
+<tr><td>Dock corner radius</td><td>21px (big pill)</td><td><b>12px</b> (matches small-radius surfaces)</td></tr>
+<tr><td>Dock background</td><td>rgba(255,255,255,0.2) + dock opacity 0.30</td><td><b>alpha 0.05</b> everywhere (95% clear + blur)</td></tr>
+</table>
+<p class="note" style="margin-top:8px">All values live in ONE block marked <code>HYPR-CHOOSER-V2</code> at the end of <code>~/.themes/Orchis-Orange-Dark-Compact/gnome-shell/gnome-shell.css</code> — change a number there, log out/in, done. If the dock still looks too spacious after this, the next lever is icon size 32→28 or inline padding 16→12, not more layers.</p>
+</section>
+
+<section>
+<h2><span>P</span> · Pinterest finds — more Hyprland customization 📌</h2>
+<p class="note">Browsed live in the Pinterest tabs (login modal removed there for viewing). Themes trending on Pinterest right now: <b>HyprValley</b> (orange/red “Code-RED” + nature/ocean variants on GitHub — closest to your sunset palette), <b>Gruvbox Hyprland</b> setups, <b>Lain/i3-gaps</b> minimal, and <b>EWW widget</b> bars (calendar/clock/power widgets). Recipe to steal for your wallpaper: keep the layout (floating bar, small dock, blurred glass), swap their palette for your sunset oranges <code>#FC8654/#FCC149</code> on navy <code>#0A0C25</code>. Open the Pinterest tabs to browse the full boards.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<img src="https://i.pinimg.com/474x/a0/e4/c0/a0e4c09bc58e76210de6af10d529aec6.jpg" style="width:23%;min-width:140px;border-radius:10px" alt="Pinterest Hyprland rice pin">
+<img src="https://i.pinimg.com/474x/c0/22/6d/c0226d563f1f9b5b411e4205e786f75c.jpg" style="width:23%;min-width:140px;border-radius:10px" alt="Pinterest Hyprland rice pin">
+<img src="https://i.pinimg.com/474x/b4/c2/92/b4c292e360097e91f0bfaa3bb6ebb4b0.jpg" style="width:23%;min-width:140px;border-radius:10px" alt="Pinterest Hyprland rice pin">
+<img src="https://i.pinimg.com/474x/ac/89/f5/ac89f5671d92b0997f600217d1c017aa.jpg" style="width:23%;min-width:140px;border-radius:10px" alt="Pinterest Hyprland rice pin">
+<img src="https://i.pinimg.com/474x/66/10/13/66101336de77215f0139ed9d5d12d282.jpg" style="width:23%;min-width:140px;border-radius:10px" alt="Pinterest Hyprland rice pin">
+<img src="https://i.pinimg.com/474x/1d/10/7a/1d107a31b76b43558f785f62c617fce1.jpg" style="width:23%;min-width:140px;border-radius:10px" alt="Pinterest Hyprland rice pin">
+<img src="https://i.pinimg.com/474x/fb/10/13/fb10131f98d5b17c0c74852e4bf0b619.jpg" style="width:23%;min-width:140px;border-radius:10px" alt="Pinterest Hyprland rice pin">
+<img src="https://i.pinimg.com/474x/c7/e1/9f/c7e19f900d76fede92de44e72a0130b8.jpg" style="width:23%;min-width:140px;border-radius:10px" alt="Pinterest Hyprland rice pin">
+</div>
+<p class="note" style="margin-top:10px">Boards: <a href="https://www.pinterest.com/ideas/arch-linux-rice/937669762043/">Arch Linux Rice</a> · <a href="https://www.pinterest.com/ideas/linux-aesthetic-desktop/949998486172/">Linux Aesthetic Desktop</a> · <a href="https://www.pinterest.com/ideas/linux-rice/933664641956/">Linux Rice</a> · Related rice repo from the pins: <a href="https://github.com/AdiKsOnDev/HyprValley">HyprValley (Hyprland, orange Code-RED variant)</a></p>
+</section>
+
+<div id="summary">
+<span>Your picks:</span><span id="code">A1 B1 C1 D2 E1</span>
+<input type="text" id="custom" placeholder="e.g. A2 B3 C4 D1 E3">
+<button onclick="copyCode()">Copy code</button>
+<span id="done" style="color:#7ee2a0;font-weight:700"></span>
+<span style="opacity:.7;font-size:13px">Reply in chat with this code — or just say “use your recommendation”.</span>
+</div>
+
+<script>
+const picks={A:'A4',B:'B1',C:'C1',D:'D2',E:'E1'};
+function render(){
+ document.getElementById('code').textContent=Object.values(picks).join(' ');
+ document.querySelectorAll('.pickable').forEach(c=>{
+   c.classList.toggle('selected', picks[c.dataset.group]===c.dataset.code);
+ });
+}
+document.querySelectorAll('.pickable').forEach(c=>c.addEventListener('click',()=>{
+ picks[c.dataset.group]=c.dataset.code; render();
+}));
+async function copyCode(){
+ const custom=document.getElementById('custom').value.trim();
+ const txt=custom||Object.values(picks).join(' ');
+ try{await navigator.clipboard.writeText(txt);}catch(e){}
+ document.getElementById('done').textContent='Copied: '+txt;
+}
+render();
+</script>
+</body>
+</html>

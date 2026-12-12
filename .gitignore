@@ -1,0 +1,8 @@
+backup/
+assets/
+*.png
+*.sqlite*
+__pycache__/
+oc-server-copy.db*
+verify*.sqlite*
+tools/
