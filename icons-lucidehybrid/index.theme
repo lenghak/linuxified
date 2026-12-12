@@ -1,0 +1,11 @@
+[Icon Theme]
+Name=LucideHybrid
+Comment=Lucide symbolic icons (Espresso) over Colloid-Orange-Dark apps/folders
+Inherits=Espresso,Colloid-Orange-Dark,hicolor
+Directories=scalable
+
+[scalable]
+Size=48
+MinSize=8
+MaxSize=512
+Type=Scalable

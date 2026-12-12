@@ -33,7 +33,7 @@ Ubuntu 26.04 · GNOME Shell 50.1 · recorded 2026-12-12
 | Component | Choice | Install |
 |---|---|---|
 | Shell/GTK theme | Orchis-Orange-Dark-Compact | `Orchis-theme` clone in `tools/` (gitignored): `./install.sh -t orange -c dark -s compact --round 6 --tweaks compact submenu dock` |
-| Icons | Colloid-Orange-Dark | `Colloid-icon-theme`: `./install.sh -t orange` |
+| Icons | **LucideHybrid** (active): Espresso Lucide symbolic icons layered over Colloid-Orange-Dark (`Inherits=Espresso,Colloid-Orange-Dark,hicolor`, see `icons-lucidehybrid/index.theme`). Shell/panel symbolic icons (volume, battery, network, actions) render in Lucide stroke style from Espresso; app icons + orange folders fall through to Colloid. Espresso's blue generic `folder.svg` was moved aside (`folder.svg.espresso-bak`) so folders stay orange. Pure Colloid-Orange-Dark remains installed as fallback. | Espresso: github.com/primalkz/espresso (`./install.sh`, user-local) · Colloid: `./install.sh -t orange` |
 | Cursor | Bibata-Modern-Amber (`/usr/share/icons`, preinstalled) | `gsettings set org.gnome.desktop.interface cursor-theme Bibata-Modern-Amber` |
 | UI font | Ubuntu 11 (mono: GoogleSansCode Nerd Font Semi-Bold 11) | preinstalled fonts |
 | Terminal | Ptyxis, custom "Sunset" palette (see `apply-v7.sh`), opacity 0.78 | `~/.local/share/ptyxis/palettes/Sunset.palette` |
