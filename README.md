@@ -16,7 +16,8 @@ Current machine snapshot: **2026-12-22** (see [`ubuntu/STATE.md`](ubuntu/STATE.m
 
 - **Ubuntu current state:** [`ubuntu/STATE.md`](ubuntu/STATE.md)
 - **Ubuntu extensions & packages:** [`ubuntu/EXTENSIONS.md`](ubuntu/EXTENSIONS.md)
-- **OpenCode Linux frameless patch:** [`ubuntu/README.md`](ubuntu/README.md)
+- **Ubuntu apply scripts:** [`ubuntu/apply/`](ubuntu/apply/) (`current.sh` = apply recorded state; `history/v*.sh` = evolution log)
+- **OpenCode Linux frameless patch:** [`ubuntu/README.md`](ubuntu/README.md) · [`ubuntu/patch/linux_frame.py`](ubuntu/patch/linux_frame.py)
 - **Starship prompt:** [`shared/starship.toml`](shared/starship.toml)
 - **Shell config (Bash + ble.sh):** [`shared/shell/`](shared/shell/)
 - **Winc config:** [`shared/winc/config.json`](shared/winc/config.json)

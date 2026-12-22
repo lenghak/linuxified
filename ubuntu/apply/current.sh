@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # Apply the recorded Ubuntu 26.04 setup (snapshot 2026-12-22) to the current user.
-# See STATE.md for prerequisites (theme, icons, fonts, extensions, packages, ble.sh).
+# See ../STATE.md for prerequisites (theme, icons, fonts, extensions, packages, ble.sh).
 # Overwrites existing config files after making .bak-<timestamp> backups.
 set -euo pipefail
 
 HERE=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-SHARED="$HERE/../shared"
+UBUNTU=$(cd -- "$HERE/.." && pwd)
+SHARED=$(cd -- "$UBUNTU/../shared" && pwd)
+CONFIGS="$UBUNTU/configs"
 STAMP=$(date +%Y%m%d-%H%M%S)
 
 backup_cp() {
@@ -25,14 +27,14 @@ backup_cp "$SHARED/shell/bashrc"        "$HOME/.bashrc"
 backup_cp "$SHARED/shell/blerc"         "$HOME/.blerc"
 backup_cp "$SHARED/shell/inputrc"       "$HOME/.inputrc"
 backup_cp "$SHARED/winc/config.json"    "$HOME/.config/winc/config.json"
-backup_cp "$HERE/configs/gtk-3.0/gtk.css" "$HOME/.config/gtk-3.0/gtk.css"
-backup_cp "$HERE/configs/gtk-4.0/gtk.css" "$HOME/.config/gtk-4.0/gtk.css"
-backup_cp "$HERE/configs/mimeapps.list" "$HOME/.config/mimeapps.list"
-backup_cp "$HERE/configs/ptyxis/Sunset.palette" "$HOME/.local/share/ptyxis/palettes/Sunset.palette"
+backup_cp "$CONFIGS/gtk/3.0/gtk.css" "$HOME/.config/gtk-3.0/gtk.css"
+backup_cp "$CONFIGS/gtk/4.0/gtk.css" "$HOME/.config/gtk-4.0/gtk.css"
+backup_cp "$CONFIGS/mimeapps.list" "$HOME/.config/mimeapps.list"
+backup_cp "$CONFIGS/ptyxis/Sunset.palette" "$HOME/.local/share/ptyxis/palettes/Sunset.palette"
 
 echo "== dconf: Blur my Shell + Ptyxis =="
-dconf load /org/gnome/shell/extensions/blur-my-shell/ < "$HERE/configs/dconf-blur-my-shell.txt"
-dconf load /org/gnome/Ptyxis/ < "$HERE/configs/dconf-ptyxis.txt"
+dconf load /org/gnome/shell/extensions/blur-my-shell/ < "$CONFIGS/blur_my_shell/dconf.txt"
+dconf load /org/gnome/Ptyxis/ < "$CONFIGS/ptyxis/dconf.txt"
 
 echo "== gsettings: interface =="
 I=org.gnome.desktop.interface

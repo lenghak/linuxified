@@ -34,7 +34,7 @@ top-right. Combined with the app's vertical-tabs layout
 ```bash
 # 1. Quit OpenCode Desktop completely
 # 2. Back up (the script also backs up automatically) and patch:
-sudo /usr/bin/python3 patch-linux-frame.py
+sudo /usr/bin/python3 patch/linux_frame.py
 # 3. Relaunch OpenCode
 ```
 
@@ -83,15 +83,15 @@ Prerequisites (install manually first):
 Then apply the recorded state:
 
 ```bash
-cd ubuntu
-./apply-current.sh
+cd ubuntu/apply
+./current.sh
 ```
 
-`apply-current.sh` copies the shared configs, GTK CSS, Ptyxis palette and MIME defaults, loads `configs/dconf-blur-my-shell.txt` + `configs/dconf-ptyxis.txt`, and sets the recorded gsettings values. It backs up existing files it overwrites. The Ptyxis profile UUID in `dconf-ptyxis.txt` is machine-local (`b691e0f59e8ff3aec1a124a96b19f248`); if your fresh profile has a different UUID, copy the keys to yours.
+`apply/current.sh` copies the shared configs, GTK CSS, Ptyxis palette and MIME defaults, loads `configs/blur_my_shell/dconf.txt` + `configs/ptyxis/dconf.txt`, and sets the recorded gsettings values. It backs up existing files it overwrites. The Ptyxis profile UUID in `configs/ptyxis/dconf.txt` is machine-local (`b691e0f59e8ff3aec1a124a96b19f248`); if your fresh profile has a different UUID, copy the keys to yours.
 
 ## Historical apply scripts
 
-`apply-settings.sh` and `apply-v2.sh` … `apply-v21-no-window-titles.sh` are kept as a log of how the desktop was tuned (blur restore, dialog fixes, titlebar hiding). They are superseded by the snapshot in `STATE.md` / `configs/` and `apply-current.sh`; read them for context, don't expect every script to be idempotent on a fresh machine. `index.html` is the original visual chooser; `icons-lucidehybrid/` is the LucideHybrid icon theme metadata.
+`apply/settings.sh` and `apply/history/v2.sh` … `v21.sh` are kept as a log of how the desktop was tuned (blur restore, dialog fixes, titlebar hiding); see `apply/README.md` for the per-version map. They are superseded by the snapshot in `STATE.md` / `configs/` and `apply/current.sh`; read them for context, don't expect every script to be idempotent on a fresh machine. `chooser/index.html` is the original visual chooser; `icons/lucidehybrid/` is the LucideHybrid icon theme metadata.
 
 ## Notes
 

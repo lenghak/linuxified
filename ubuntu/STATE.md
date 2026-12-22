@@ -1,6 +1,6 @@
 # Ubuntu 26.04 — current state snapshot
 
-Recorded **2026-12-22** on `lenghak`'s desktop. This is the source of truth for the current machine state; the `apply-v*.sh` scripts are historical logs of how the setup evolved.
+Recorded **2026-12-22** on `lenghak`'s desktop. This is the source of truth for the current machine state; the scripts under `apply/` (`apply/history/v*.sh`) are historical logs of how the setup evolved.
 
 ## System
 
@@ -34,7 +34,7 @@ Recorded **2026-12-22** on `lenghak`'s desktop. This is the source of truth for 
 
 ### GTK CSS
 
-`~/.config/gtk-3.0/gtk.css` and `gtk-4.0/gtk.css` contain the Simple Pleasures `window-decorations` block (hides headerbar window buttons) plus our `USER hide-window-title` rules (transparent headerbar titles). Exact copies in `configs/gtk-3.0/gtk.css` and `configs/gtk-4.0/gtk.css`.
+`~/.config/gtk-3.0/gtk.css` and `gtk-4.0/gtk.css` contain the Simple Pleasures `window-decorations` block (hides headerbar window buttons) plus our `USER hide-window-title` rules (transparent headerbar titles). Exact copies in `configs/gtk/3.0/gtk.css` and `configs/gtk/4.0/gtk.css`.
 
 ## Extensions (current)
 
@@ -57,7 +57,7 @@ Disabled list: `snapd-prompting@canonical.com`, `snapd-search-provider@canonical
 
 Key component settings:
 
-- **Blur my Shell 80** — `panel`, `dash-to-dock`, `overview`, `popup`, `appfolder`, `lockscreen`, `screenshot` blur ON. **Applications blur OFF** (`applications.blur=false`) — disabled after Helium/Chromium Wayland 150% scaling showed the blurred wallpaper through the window on link hover; all app windows stay opaque now. Panel/dock/appfolder/screenshot use `pipeline_liquid_glass`; popup uses `pipeline_default` (dialogs blur on, menus on). Full dump: `configs/dconf-blur-my-shell.txt`.
+- **Blur my Shell 80** — `panel`, `dash-to-dock`, `overview`, `popup`, `appfolder`, `lockscreen`, `screenshot` blur ON. **Applications blur OFF** (`applications.blur=false`) — disabled after Helium/Chromium Wayland 150% scaling showed the blurred wallpaper through the window on link hover; all app windows stay opaque now. Panel/dock/appfolder/screenshot use `pipeline_liquid_glass`; popup uses `pipeline_default` (dialogs blur on, menus on). Full dump: `configs/blur_my_shell/dconf.txt`.
 - **Dash to Dock 111** — bottom, non-extended, icon size 36, fixed transparency, custom background `#14172e` @ 0.35, running indicator `DOTS`, no autohide/intellihide, click action `cycle-windows`, `<Super>q` shortcut.
 - **Just Perfection 38** — panel size 42, button/indicator padding 17, panel icon size 16, `window-preview-caption=false`, `window-menu=true`, animation 1, startup-status 1.
 - **Hide Top Bar** (local build) — intellihide on, `enable-active-window=false`, mouse-sensitive edge reveal on, show in overview.
@@ -84,7 +84,7 @@ See [`EXTENSIONS.md`](EXTENSIONS.md) for the extended table and package list.
 - Global font: `GoogleSansCode Nerd Font 11` (`use-system-font=false`).
 - Profile UUID `b691e0f59e8ff3aec1a124a96b19f248`: `opacity=0.70`, `palette='sunset'`, `bold-is-bright=true`, `bold-is-just-bright=true`; profile override entry `[Profiles/...] palette='Vs Code'` remains in dconf.
 - Custom palette file `~/.local/share/ptyxis/palettes/Sunset.palette` (Tokyo-night-ish navy background `#0A0C25`, orange cursor `#FC8654`); copy in `configs/ptyxis/Sunset.palette`.
-- Full dump: `configs/dconf-ptyxis.txt`.
+- Full dump: `configs/ptyxis/dconf.txt`.
 
 ## Winc editor
 
@@ -104,7 +104,7 @@ Config snapshot: `../shared/winc/config.json`.
 - Default browser/web handler: Helium (`helium.desktop`); `x-scheme-handler/opencode` → `ai.opencode.desktop.desktop`. Snapshot: `configs/mimeapps.list`.
 - Ruststudio removed: user files deleted (`~/.config/Ruststudio`, `~/.cache/ruststudio`, `~/.local/bin/ruststudio-x11`, user desktop file, MIME entries); package not installed (`dpkg -l ruststudio` empty).
 - `rscode` was installed then removed on 2026-12-22; not part of the current setup.
-- OpenCode frameless patch: see `README.md` and `patch-linux-frame.py`.
+- OpenCode frameless patch: see `README.md` and `patch/linux_frame.py`.
 
 ## Fonts (installed locally, not in git)
 
@@ -114,9 +114,9 @@ Config snapshot: `../shared/winc/config.json`.
 
 | File | Source |
 |---|---|
-| `dconf-blur-my-shell.txt` | `dconf dump /org/gnome/shell/extensions/blur-my-shell/` |
-| `dconf-ptyxis.txt` | `dconf dump /org/gnome/Ptyxis/` |
-| `gsettings-snapshot.txt` | `gsettings list-recursively` for interface, wm, mutter, shell, and extension schemas |
-| `gtk-3.0/gtk.css`, `gtk-4.0/gtk.css` | `~/.config/gtk-{3,4}.0/gtk.css` |
+| `blur_my_shell/dconf.txt` | `dconf dump /org/gnome/shell/extensions/blur-my-shell/` |
+| `ptyxis/dconf.txt` | `dconf dump /org/gnome/Ptyxis/` |
+| `gsettings.txt` | `gsettings list-recursively` for interface, wm, mutter, shell, and extension schemas |
+| `gtk/3.0/gtk.css`, `gtk/4.0/gtk.css` | `~/.config/gtk-{3,4}.0/gtk.css` |
 | `ptyxis/Sunset.palette` | `~/.local/share/ptyxis/palettes/Sunset.palette` |
 | `mimeapps.list` | `~/.config/mimeapps.list` |

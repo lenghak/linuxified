@@ -4,7 +4,7 @@
 Patches two `process.platform === "win32"` guards in the main-process bundle
 inside app.asar to "linux" (same length). See README for details.
 
-Usage: quit OpenCode Desktop first, then:  sudo /usr/bin/python3 patch-linux-frame.py
+Usage: quit OpenCode Desktop first, then:  sudo /usr/bin/python3 patch/linux_frame.py
 """
 import os
 import shutil
@@ -27,7 +27,7 @@ PATCHES = [
 
 def main() -> int:
     if os.geteuid() != 0:
-        print("Run with sudo: quit OpenCode first, then sudo python3 patch-linux-frame.py", file=sys.stderr)
+        print("Run with sudo: quit OpenCode first, then sudo python3 patch/linux_frame.py", file=sys.stderr)
         return 1
 
     with open(ASAR, "rb") as f:

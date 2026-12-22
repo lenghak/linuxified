@@ -6,7 +6,7 @@ Ubuntu 26.04.1 LTS · GNOME Shell 50.1 · Wayland · recorded **2026-12-22**
 
 | Extension | Version | State | Role in current setup |
 |---|---|---|---|
-| Blur my Shell (`blur-my-shell@aunetx`) | 80 | Active | Liquid Glass blur for panel, dock, overview, app folders, lockscreen, screenshot; `pipeline_default` for popups/menus. **Applications blur disabled** (`applications.blur=false`) — kept windows opaque after Chromium/Helium hover glitch at 150% fractional scaling. See `configs/dconf-blur-my-shell.txt` |
+| Blur my Shell (`blur-my-shell@aunetx`) | 80 | Active | Liquid Glass blur for panel, dock, overview, app folders, lockscreen, screenshot; `pipeline_default` for popups/menus. **Applications blur disabled** (`applications.blur=false`) — kept windows opaque after Chromium/Helium hover glitch at 150% fractional scaling. See `configs/blur_my_shell/dconf.txt` |
 | Dash to Dock (`dash-to-dock@micxgx.gmail.com`) | 111 | Active | Bottom dock, icon size 36, fixed navy background `#14172e` @ 0.35, DOTS indicator, click cycles windows, `<Super>q` shortcut |
 | Just Perfection (`just-perfection-desktop@just-perfection`) | 38 | Active | Panel size 42, padding 17, panel icon size 16, overview captions off, window menu on, animation 1 |
 | Hide Top Bar (`hidetopbar@mathieu.bidon.ca`) | local build | Active | Intellihide + mouse-edge reveal, show in overview; active-window mode off |
@@ -38,7 +38,7 @@ Ubuntu 26.04.1 LTS · GNOME Shell 50.1 · Wayland · recorded **2026-12-22**
 |---|---|---|
 | Shell/GTK theme | `Orchis-Orange-Dark-Compact` | `Orchis-theme` clone (ignored `tools/`): `./install.sh -t orange -c dark -s compact --round 6 --tweaks compact submenu dock` |
 | Icon theme | `Colloid-Orange` (active) | Colloid: `./install.sh -t orange` |
-| Extra icon themes installed | `Colloid-Orange-Dark`, `Colloid-Orange-Light`, `Tela-circle-orange*`, `Reversal`, `Reversal-dark`, `Espresso`, `Espresso-dark`, `LucideHybrid` (metadata in `icons-lucidehybrid/index.theme`, inherits Espresso → Colloid-Orange-Dark → hicolor) | Various user-local installs in `~/.local/share/icons` |
+| Extra icon themes installed | `Colloid-Orange-Dark`, `Colloid-Orange-Light`, `Tela-circle-orange*`, `Reversal`, `Reversal-dark`, `Espresso`, `Espresso-dark`, `LucideHybrid` (metadata in `icons/lucidehybrid/index.theme`, inherits Espresso → Colloid-Orange-Dark → hicolor) | Various user-local installs in `~/.local/share/icons` |
 | Cursor | `Bibata-Modern-Ice`, size 24 | preinstalled in `/usr/share/icons` |
 | UI font | `JetBrainsMono Nerd Font Medium 11` | user-local `~/.local/share/fonts` |
 | Document font | `GoogleSansCode Nerd Font Medium 11` | user-local |
@@ -47,13 +47,13 @@ Ubuntu 26.04.1 LTS · GNOME Shell 50.1 · Wayland · recorded **2026-12-22**
 
 ## Other local configs
 
-- GTK CSS user blocks (`USER hide-window-title` + Simple Pleasures window decorations) in `configs/gtk-3.0/gtk.css`, `configs/gtk-4.0/gtk.css`.
-- Ptyxis palette `Sunset` + profile opacity 0.70 + font `GoogleSansCode Nerd Font 11` (`configs/dconf-ptyxis.txt`, `configs/ptyxis/Sunset.palette`).
+- GTK CSS user blocks (`USER hide-window-title` + Simple Pleasures window decorations) in `configs/gtk/3.0/gtk.css`, `configs/gtk/4.0/gtk.css`.
+- Ptyxis palette `Sunset` + profile opacity 0.70 + font `GoogleSansCode Nerd Font 11` (`configs/ptyxis/dconf.txt`, `configs/ptyxis/Sunset.palette`).
 - Shell: ble.sh, Starship, mise, bash-completion (see `../shared/README.md`).
-- OpenCode frameless asar patch: `patch-linux-frame.py` + `README.md` (tested OpenCode 2.5.1).
+- OpenCode frameless asar patch: `patch/linux_frame.py` + `README.md` (tested OpenCode 2.5.1).
 
 ## Reinstall notes
 
 - EGO extensions: install from extensions.gnome.org / Extension Manager; Hide Top Bar and Simple Pleasures were installed user-locally from source zips.
-- Restore local settings on this machine: `./apply-current.sh` (backs up overwritten files; loads `configs/dconf-*.txt`).
-- Historical setup steps: `apply-settings.sh` and `apply-v2.sh` … `apply-v21-no-window-titles.sh` (apply order is in `README.md`; scripts are kept as history, not guaranteed idempotent).
+- Restore local settings on this machine: `./apply/current.sh` (from `ubuntu/`; backs up overwritten files; loads `configs/blur_my_shell/dconf.txt` + `configs/ptyxis/dconf.txt`).
+- Historical setup steps: `apply/settings.sh` and `apply/history/v2.sh` … `apply/history/v21.sh` (mapping in `apply/README.md`; scripts are kept as history, not guaranteed idempotent).
