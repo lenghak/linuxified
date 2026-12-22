@@ -1,0 +1,26 @@
+/* SIMPLE-PLEASURES window-decorations */
+window:not(.dialog):not(.popup):not(.about):not(.preferences) > headerbar:not(.selection-mode),
+window:not(.dialog):not(.popup):not(.about):not(.preferences) > .titlebar:not(.selection-mode),
+window:not(.dialog):not(.popup):not(.about):not(.preferences) > headerbar > headerbar:not(.selection-mode),
+window:not(.dialog):not(.popup):not(.about):not(.preferences) > .titlebar > .titlebar:not(.selection-mode),
+window:not(.dialog):not(.popup):not(.about):not(.preferences) > .titlebar > stack > headerbar:not(.selection-mode),
+window:not(.dialog):not(.popup):not(.about):not(.preferences) headerbar:last-child:not(.selection-mode),
+window:not(.dialog):not(.popup):not(.about):not(.preferences) .titlebar:last-child:not(.selection-mode),
+window:not(.dialog):not(.popup):not(.about):not(.preferences) .windowhandle:not(.selection-mode) {
+  padding-right: 0;
+}
+
+window:not(.dialog):not(.popup):not(.about):not(.preferences) headerbar > box.right,
+window:not(.dialog):not(.popup):not(.about):not(.preferences) .titlebar > box.right {
+  margin: 0 -200px 0 0;
+  opacity: 0;
+}
+
+window:not(.dialog):not(.popup):not(.about):not(.preferences) .titlebar.default-decoration {
+  margin: -200px 0 0;
+  opacity: 0;
+}
+/* END SIMPLE-PLEASURES window-decorations */
+/* USER hide-window-title BEGIN */
+headerbar .title, .titlebar .title { opacity: 0; }
+/* USER hide-window-title END */

@@ -1,0 +1,103 @@
+{
+  "editor": {
+    "font": "GoogleSansCode Nerd Font Mono",
+    "size": 14,
+    "fontWeight": 600,
+    "extensionLanguages": {
+      "lock": "json"
+    },
+    "outlinePosition": "sidebar"
+  },
+  "ui": {
+    "font": "JetBrainsMono Nerd Font",
+    "size": 14,
+    "zoom": 125,
+    "fontWeight": 600
+  },
+  "terminal": {
+    "enabled": true,
+    "font": "JetBrainsMono Nerd Font",
+    "size": 13,
+    "fontWeight": 800
+  },
+  "git": {
+    "enabled": true
+  },
+  "remote": {
+    "enabled": true
+  },
+  "keyboard": {
+    "keymap": "vscode",
+    "shortcuts": {
+      "quit": [
+        "ctrl+shift+q"
+      ],
+      "toggleTerminalPanel": []
+    }
+  },
+  "format": {
+    "onSave": true,
+    "commands": {
+      "toml": "bunx oxfmt --stdin-filepath {file}"
+    },
+    "fixOnSave": true
+  },
+  "files": {
+    "trimTrailingWhitespace": true,
+    "insertFinalNewline": true
+  },
+  "lsp": {
+    "enabled": true,
+    "autoStart": true
+  },
+  "plugins": {
+    "enabled": true,
+    "active": {
+      "winc.bazel": true,
+      "winc.bun": true,
+      "winc.c-cpp": true,
+      "winc.cmake": true,
+      "winc.dart": true,
+      "winc.deno": true,
+      "winc.docker": true,
+      "winc.dotnet": true,
+      "winc.elixir": true,
+      "winc.erlang": true,
+      "winc.fortran": true,
+      "winc.github": true,
+      "winc.gitlab": true,
+      "winc.go": true,
+      "winc.gradle": true,
+      "winc.haskell": true,
+      "winc.java": true,
+      "winc.javascript": true,
+      "winc.julia": true,
+      "winc.kotlin": true,
+      "winc.kubernetes": true,
+      "winc.latex": true,
+      "winc.lua": true,
+      "winc.make": true,
+      "winc.markdown-export": true,
+      "winc.maven": true,
+      "winc.meson": true,
+      "winc.mpi": true,
+      "winc.nim": true,
+      "winc.ocaml": true,
+      "winc.perl": true,
+      "winc.php": true,
+      "winc.python": true,
+      "winc.r": true,
+      "winc.ruby": true,
+      "winc.rust": true,
+      "winc.scala": true,
+      "winc.shell": true,
+      "winc.swift": true,
+      "winc.terraform": true,
+      "winc.zig": true
+    }
+  },
+  "theme": "auto",
+  "appIcon": "white-orange",
+  "lightTheme": "paper",
+  "darkTheme": "veil-umber"
+}

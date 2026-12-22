@@ -1,0 +1,16 @@
+[/]
+default-profile-uuid='b691e0f59e8ff3aec1a124a96b19f248'
+font-name='GoogleSansCode Nerd Font 11'
+interface-style='system'
+profile-uuids=['b691e0f59e8ff3aec1a124a96b19f248']
+use-system-font=false
+window-size=(uint32 254, uint32 62)
+
+[Profile/b691e0f59e8ff3aec1a124a96b19f248]
+bold-is-bright=true
+bold-is-just-bright=true
+opacity=0.69999999999999996
+palette='sunset'
+
+[Profiles/b691e0f59e8ff3aec1a124a96b19f248]
+palette='Vs Code'

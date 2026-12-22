@@ -1,0 +1,13 @@
+# ble.sh user settings
+
+# Fish-like inline autosuggestion while typing (from completion + history)
+bleopt complete_auto_complete=1
+# Delay before showing the inline suggestion (milliseconds)
+bleopt complete_auto_delay=80
+# Automatically open the completion menu after this delay (ms); empty disables it
+bleopt complete_auto_menu=350
+# Tab opens the completion menu; typing filters candidates
+bleopt complete_menu_complete=1
+bleopt complete_menu_filter=1
+# Keep the completion menu compact
+bleopt complete_menu_style=align-nowrap

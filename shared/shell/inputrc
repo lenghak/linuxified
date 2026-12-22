@@ -1,0 +1,2 @@
+# Case-insensitive command / path / option completion (honored by bash and ble.sh)
+set completion-ignore-case on

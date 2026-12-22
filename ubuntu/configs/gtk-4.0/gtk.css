@@ -1,0 +1,22 @@
+/* SIMPLE-PLEASURES window-decorations */
+window:not(.dialog):not(.popup):not(.about):not(.preferences):not(.dialog-window):not(.messagedialog) > headerbar windowhandle,
+window:not(.dialog):not(.popup):not(.about):not(.preferences):not(.dialog-window):not(.messagedialog) > :not(dialog-host):not(dialog) headerbar windowhandle,
+window:not(.dialog):not(.popup):not(.about):not(.preferences):not(.dialog-window):not(.messagedialog) > dialog-host > :not(dialog) headerbar windowhandle {
+  margin-right: -6px;
+}
+
+window:not(.dialog):not(.popup):not(.about):not(.preferences):not(.dialog-window):not(.messagedialog) > headerbar windowcontrols.end,
+window:not(.dialog):not(.popup):not(.about):not(.preferences):not(.dialog-window):not(.messagedialog) > :not(dialog-host):not(dialog) headerbar windowcontrols.end,
+window:not(.dialog):not(.popup):not(.about):not(.preferences):not(.dialog-window):not(.messagedialog) > dialog-host > :not(dialog) headerbar windowcontrols.end {
+  margin: 0 -200px 0 0;
+  opacity: 0;
+}
+
+window:not(.dialog):not(.popup):not(.about):not(.preferences):not(.dialog-window):not(.messagedialog) > .titlebar.default-decoration {
+  margin: -200px 0 0;
+  opacity: 0;
+}
+/* END SIMPLE-PLEASURES window-decorations */
+/* USER hide-window-title BEGIN */
+headerbar label.title, headerbar windowtitle { opacity: 0; }
+/* USER hide-window-title END */

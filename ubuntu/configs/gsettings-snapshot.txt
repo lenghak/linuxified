@@ -1,0 +1,611 @@
+### org.gnome.desktop.interface
+org.gnome.desktop.interface accent-color 'orange'
+org.gnome.desktop.interface avatar-directories @as []
+org.gnome.desktop.interface can-change-accels false
+org.gnome.desktop.interface clock-format '24h'
+org.gnome.desktop.interface clock-show-date true
+org.gnome.desktop.interface clock-show-seconds false
+org.gnome.desktop.interface clock-show-weekday false
+org.gnome.desktop.interface color-scheme 'default'
+org.gnome.desktop.interface cursor-blink-time 1200
+org.gnome.desktop.interface cursor-blink-timeout 10
+org.gnome.desktop.interface cursor-blink true
+org.gnome.desktop.interface cursor-size 24
+org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Ice'
+org.gnome.desktop.interface document-font-name 'GoogleSansCode Nerd Font Medium 11'
+org.gnome.desktop.interface enable-animations true
+org.gnome.desktop.interface enable-hot-corners true
+org.gnome.desktop.interface font-antialiasing 'grayscale'
+org.gnome.desktop.interface font-hinting 'slight'
+org.gnome.desktop.interface font-name 'JetBrainsMono Nerd Font Medium 11'
+org.gnome.desktop.interface font-rendering 'automatic'
+org.gnome.desktop.interface font-rgba-order 'rgb'
+org.gnome.desktop.interface gtk-color-palette 'black:white:gray50:red:purple:blue:light blue:green:yellow:orange:lavender:brown:goldenrod4:dodger blue:pink:light green:gray10:gray30:gray75:gray90'
+org.gnome.desktop.interface gtk-color-scheme ''
+org.gnome.desktop.interface gtk-enable-primary-paste false
+org.gnome.desktop.interface gtk-im-module ''
+org.gnome.desktop.interface gtk-im-preedit-style 'callback'
+org.gnome.desktop.interface gtk-im-status-style 'callback'
+org.gnome.desktop.interface gtk-key-theme 'Default'
+org.gnome.desktop.interface gtk-theme 'Orchis-Orange-Dark-Compact'
+org.gnome.desktop.interface gtk-timeout-initial 200
+org.gnome.desktop.interface gtk-timeout-repeat 20
+org.gnome.desktop.interface icon-theme 'Colloid-Orange'
+org.gnome.desktop.interface locate-pointer false
+org.gnome.desktop.interface menubar-accel 'F10'
+org.gnome.desktop.interface menubar-detachable false
+org.gnome.desktop.interface menus-have-tearoff false
+org.gnome.desktop.interface monospace-font-name 'GoogleSansCode Nerd Font Semi-Bold 11'
+org.gnome.desktop.interface overlay-scrolling true
+org.gnome.desktop.interface scaling-factor uint32 0
+org.gnome.desktop.interface show-battery-percentage true
+org.gnome.desktop.interface text-scaling-factor 1.1499999999999999
+org.gnome.desktop.interface toolbar-detachable false
+org.gnome.desktop.interface toolbar-icons-size 'large'
+org.gnome.desktop.interface toolbar-style 'both-horiz'
+org.gnome.desktop.interface toolkit-accessibility false
+
+### org.gnome.desktop.wm.preferences
+org.gnome.desktop.wm.preferences action-double-click-titlebar 'toggle-maximize'
+org.gnome.desktop.wm.preferences action-middle-click-titlebar 'none'
+org.gnome.desktop.wm.preferences action-right-click-titlebar 'menu'
+org.gnome.desktop.wm.preferences audible-bell true
+org.gnome.desktop.wm.preferences auto-raise-delay 500
+org.gnome.desktop.wm.preferences auto-raise false
+org.gnome.desktop.wm.preferences button-layout 'appmenu:close'
+org.gnome.desktop.wm.preferences disable-workarounds false
+org.gnome.desktop.wm.preferences focus-mode 'click'
+org.gnome.desktop.wm.preferences focus-new-windows 'smart'
+org.gnome.desktop.wm.preferences mouse-button-modifier '<Super>'
+org.gnome.desktop.wm.preferences num-workspaces 4
+org.gnome.desktop.wm.preferences raise-on-click true
+org.gnome.desktop.wm.preferences resize-with-right-button false
+org.gnome.desktop.wm.preferences theme 'Adwaita'
+org.gnome.desktop.wm.preferences titlebar-font 'Adwaita Sans Bold 11'
+org.gnome.desktop.wm.preferences titlebar-uses-system-font true
+org.gnome.desktop.wm.preferences visual-bell false
+org.gnome.desktop.wm.preferences visual-bell-type 'fullscreen-flash'
+org.gnome.desktop.wm.preferences workspace-names @as []
+
+### org.gnome.desktop.wm.keybindings
+org.gnome.desktop.wm.keybindings activate-window-menu ['<Alt>space']
+org.gnome.desktop.wm.keybindings always-on-top @as []
+org.gnome.desktop.wm.keybindings begin-move ['<Alt>F7']
+org.gnome.desktop.wm.keybindings begin-resize ['<Alt>F8']
+org.gnome.desktop.wm.keybindings close ['<Alt>F4']
+org.gnome.desktop.wm.keybindings cycle-group ['<Alt>F6']
+org.gnome.desktop.wm.keybindings cycle-group-backward ['<Shift><Alt>F6']
+org.gnome.desktop.wm.keybindings cycle-panels ['<Control><Alt>Escape']
+org.gnome.desktop.wm.keybindings cycle-panels-backward ['<Shift><Control><Alt>Escape']
+org.gnome.desktop.wm.keybindings cycle-windows ['<Alt>Escape']
+org.gnome.desktop.wm.keybindings cycle-windows-backward ['<Shift><Alt>Escape']
+org.gnome.desktop.wm.keybindings lower @as []
+org.gnome.desktop.wm.keybindings maximize @as []
+org.gnome.desktop.wm.keybindings maximize-horizontally @as []
+org.gnome.desktop.wm.keybindings maximize-vertically @as []
+org.gnome.desktop.wm.keybindings minimize ['<Super>h']
+org.gnome.desktop.wm.keybindings move-to-center @as []
+org.gnome.desktop.wm.keybindings move-to-corner-ne @as []
+org.gnome.desktop.wm.keybindings move-to-corner-nw @as []
+org.gnome.desktop.wm.keybindings move-to-corner-se @as []
+org.gnome.desktop.wm.keybindings move-to-corner-sw @as []
+org.gnome.desktop.wm.keybindings move-to-monitor-down ['<Super><Shift>Down']
+org.gnome.desktop.wm.keybindings move-to-monitor-left ['<Super><Shift>Left']
+org.gnome.desktop.wm.keybindings move-to-monitor-right ['<Super><Shift>Right']
+org.gnome.desktop.wm.keybindings move-to-monitor-up ['<Super><Shift>Up']
+org.gnome.desktop.wm.keybindings move-to-side-e @as []
+org.gnome.desktop.wm.keybindings move-to-side-n @as []
+org.gnome.desktop.wm.keybindings move-to-side-s @as []
+org.gnome.desktop.wm.keybindings move-to-side-w @as []
+org.gnome.desktop.wm.keybindings move-to-workspace-1 ['<Super><Shift>Home']
+org.gnome.desktop.wm.keybindings move-to-workspace-10 @as []
+org.gnome.desktop.wm.keybindings move-to-workspace-11 @as []
+org.gnome.desktop.wm.keybindings move-to-workspace-12 @as []
+org.gnome.desktop.wm.keybindings move-to-workspace-2 @as []
+org.gnome.desktop.wm.keybindings move-to-workspace-3 @as []
+org.gnome.desktop.wm.keybindings move-to-workspace-4 @as []
+org.gnome.desktop.wm.keybindings move-to-workspace-5 @as []
+org.gnome.desktop.wm.keybindings move-to-workspace-6 @as []
+org.gnome.desktop.wm.keybindings move-to-workspace-7 @as []
+org.gnome.desktop.wm.keybindings move-to-workspace-8 @as []
+org.gnome.desktop.wm.keybindings move-to-workspace-9 @as []
+org.gnome.desktop.wm.keybindings move-to-workspace-down ['<Control><Shift><Alt>Down']
+org.gnome.desktop.wm.keybindings move-to-workspace-last ['<Super><Shift>End']
+org.gnome.desktop.wm.keybindings move-to-workspace-left ['<Super><Shift>Page_Up', '<Super><Shift>KP_Prior', '<Super><Shift><Alt>Left', '<Control><Shift><Alt>Left']
+org.gnome.desktop.wm.keybindings move-to-workspace-right ['<Super><Shift>Page_Down', '<Super><Shift>KP_Next', '<Super><Shift><Alt>Right', '<Control><Shift><Alt>Right']
+org.gnome.desktop.wm.keybindings move-to-workspace-up ['<Control><Shift><Alt>Up']
+org.gnome.desktop.wm.keybindings panel-main-menu @as []
+org.gnome.desktop.wm.keybindings panel-run-dialog ['<Alt>F2']
+org.gnome.desktop.wm.keybindings raise @as []
+org.gnome.desktop.wm.keybindings raise-or-lower @as []
+org.gnome.desktop.wm.keybindings set-spew-mark @as []
+org.gnome.desktop.wm.keybindings show-desktop @as []
+org.gnome.desktop.wm.keybindings switch-applications ['<Super>Tab', '<Alt>Tab']
+org.gnome.desktop.wm.keybindings switch-applications-backward ['<Shift><Super>Tab', '<Shift><Alt>Tab']
+org.gnome.desktop.wm.keybindings switch-group ['<Super>Above_Tab', '<Alt>Above_Tab']
+org.gnome.desktop.wm.keybindings switch-group-backward ['<Shift><Super>Above_Tab', '<Shift><Alt>Above_Tab']
+org.gnome.desktop.wm.keybindings switch-input-source ['<Super>space', 'XF86Keyboard']
+org.gnome.desktop.wm.keybindings switch-input-source-backward ['<Shift><Super>space', '<Shift>XF86Keyboard']
+org.gnome.desktop.wm.keybindings switch-panels ['<Control><Alt>Tab']
+org.gnome.desktop.wm.keybindings switch-panels-backward ['<Shift><Control><Alt>Tab']
+org.gnome.desktop.wm.keybindings switch-to-workspace-1 ['<Super>Home']
+org.gnome.desktop.wm.keybindings switch-to-workspace-10 @as []
+org.gnome.desktop.wm.keybindings switch-to-workspace-11 @as []
+org.gnome.desktop.wm.keybindings switch-to-workspace-12 @as []
+org.gnome.desktop.wm.keybindings switch-to-workspace-2 @as []
+org.gnome.desktop.wm.keybindings switch-to-workspace-3 @as []
+org.gnome.desktop.wm.keybindings switch-to-workspace-4 @as []
+org.gnome.desktop.wm.keybindings switch-to-workspace-5 @as []
+org.gnome.desktop.wm.keybindings switch-to-workspace-6 @as []
+org.gnome.desktop.wm.keybindings switch-to-workspace-7 @as []
+org.gnome.desktop.wm.keybindings switch-to-workspace-8 @as []
+org.gnome.desktop.wm.keybindings switch-to-workspace-9 @as []
+org.gnome.desktop.wm.keybindings switch-to-workspace-down ['<Control><Alt>Down']
+org.gnome.desktop.wm.keybindings switch-to-workspace-last ['<Super>End']
+org.gnome.desktop.wm.keybindings switch-to-workspace-left ['<Super>Page_Up', '<Super>KP_Prior', '<Super><Alt>Left', '<Control><Alt>Left']
+org.gnome.desktop.wm.keybindings switch-to-workspace-right ['<Super>Page_Down', '<Super>KP_Next', '<Super><Alt>Right', '<Control><Alt>Right']
+org.gnome.desktop.wm.keybindings switch-to-workspace-up ['<Control><Alt>Up']
+org.gnome.desktop.wm.keybindings switch-windows @as []
+org.gnome.desktop.wm.keybindings switch-windows-backward @as []
+org.gnome.desktop.wm.keybindings toggle-above @as []
+org.gnome.desktop.wm.keybindings toggle-fullscreen @as []
+org.gnome.desktop.wm.keybindings toggle-maximized ['<Alt>F10']
+org.gnome.desktop.wm.keybindings toggle-on-all-workspaces @as []
+org.gnome.desktop.wm.keybindings unmaximize @as []
+
+### org.gnome.mutter
+org.gnome.mutter attach-modal-dialogs true
+org.gnome.mutter auto-maximize true
+org.gnome.mutter center-new-windows true
+org.gnome.mutter check-alive-timeout uint32 5000
+org.gnome.mutter draggable-border-width 10
+org.gnome.mutter dynamic-workspaces true
+org.gnome.mutter edge-tiling true
+org.gnome.mutter experimental-features ['scale-monitor-framebuffer', 'xwayland-native-scaling']
+org.gnome.mutter focus-change-on-pointer-rest true
+org.gnome.mutter.keybindings cancel-input-capture ['<Super><Shift>Escape']
+org.gnome.mutter.keybindings rotate-monitor ['XF86RotateWindows']
+org.gnome.mutter.keybindings switch-monitor ['<Super>p', 'XF86Display']
+org.gnome.mutter.keybindings toggle-tiled-left ['<Super>Left']
+org.gnome.mutter.keybindings toggle-tiled-right ['<Super>Right']
+org.gnome.mutter locate-pointer-key 'Control_L'
+org.gnome.mutter output-luminance @a(ssssud) []
+org.gnome.mutter overlay-key 'Super'
+org.gnome.mutter workspaces-only-on-primary true
+
+### org.gnome.shell
+org.gnome.shell allow-extension-installation true
+org.gnome.shell always-show-log-out false
+org.gnome.shell app-picker-layout [{'gnome-language-selector.desktop': <{'position': <0>}>, 'org.gnome.clocks.desktop': <{'position': <1>}>, 'nvidia-settings.desktop': <{'position': <2>}>, 'net.nokyan.Resources.desktop': <{'position': <3>}>, 'org.gnome.Settings.desktop': <{'position': <4>}>, 'update-manager.desktop': <{'position': <5>}>, 'org.gnome.Ptyxis.desktop': <{'position': <6>}>, 'org.gnome.TextEditor.desktop': <{'position': <7>}>, 'org.gnome.Characters.desktop': <{'position': <8>}>, 'htop.desktop': <{'position': <9>}>, 'Utilities': <{'position': <10>}>, 'System': <{'position': <11>}>, 'ai.opencode.desktop.desktop': <{'position': <12>}>, 'com.mattjakeman.ExtensionManager.desktop': <{'position': <13>}>, 'org.gnome.tweaks.desktop': <{'position': <14>}>, 'display-im7.q16.desktop': <{'position': <15>}>, 'org.gnome.Yelp.desktop': <{'position': <16>}>, 'steam.desktop': <{'position': <17>}>, 'debian-uxterm.desktop': <{'position': <18>}>, 'org.gnome.Nautilus.desktop': <{'position': <19>}>, 'proton.vpn.app.gtk.desktop': <{'position': <20>}>, 'org.gnome.Software.desktop': <{'position': <21>}>, 'info.desktop': <{'position': <22>}>, 'com.microsoft.VSCode.desktop': <{'position': <23>}>, 'dev.zed.Zed.desktop': <{'position': <24>}>, 'helium.desktop': <{'position': <25>}>, 'OpenIDEA.desktop': <{'position': <26>}>, 'debian-xterm.desktop': <{'position': <27>}>, 'winc.desktop': <{'position': <28>}>, "Vampire's Fall 2.desktop": <{'position': <29>}>}]
+org.gnome.shell.app-switcher current-workspace-only false
+org.gnome.shell command-history @as []
+org.gnome.shell development-tools true
+org.gnome.shell disabled-extensions ['snapd-prompting@canonical.com', 'snapd-search-provider@canonical.com', 'ubuntu-dock@ubuntu.com', 'tiling-assistant@ubuntu.com', 'web-search-provider@ubuntu.com', 'ubuntu-appindicators@ubuntu.com', 'ding@rastersoft.com', 'rounded-window-corners@fxgn']
+org.gnome.shell disable-extension-version-validation false
+org.gnome.shell disable-user-extensions false
+org.gnome.shell enabled-extensions ['blur-my-shell@aunetx', 'just-perfection-desktop@just-perfection', 'dash-to-dock@micxgx.gmail.com', 'hidetopbar@mathieu.bidon.ca', 'simplepleasures@somepaulo.github.io', 'mediacontrols@GitPowerInc.github.com', 'undecorate@sun.wxg@gmail.com', 'user-theme@gnome-shell-extensions.gcampax.github.com', 'GPaste@gnome-shell-extensions.gnome.org', 'appindicatorsupport@rgcjonas.gmail.com']
+org.gnome.shell favorite-apps ['org.gnome.Nautilus.desktop', 'helium.desktop', 'com.microsoft.VSCode.desktop', 'ai.opencode.desktop.desktop', 'winc.desktop']
+org.gnome.shell.keybindings focus-active-notification ['<Super>n']
+org.gnome.shell.keybindings open-new-window-application-1 ['<Super><Control>1']
+org.gnome.shell.keybindings open-new-window-application-2 ['<Super><Control>2']
+org.gnome.shell.keybindings open-new-window-application-3 ['<Super><Control>3']
+org.gnome.shell.keybindings open-new-window-application-4 ['<Super><Control>4']
+org.gnome.shell.keybindings open-new-window-application-5 ['<Super><Control>5']
+org.gnome.shell.keybindings open-new-window-application-6 ['<Super><Control>6']
+org.gnome.shell.keybindings open-new-window-application-7 ['<Super><Control>7']
+org.gnome.shell.keybindings open-new-window-application-8 ['<Super><Control>8']
+org.gnome.shell.keybindings open-new-window-application-9 ['<Super><Control>9']
+org.gnome.shell.keybindings screen-brightness-cycle-monitor ['<Shift>XF86MonBrightnessCycle']
+org.gnome.shell.keybindings screen-brightness-cycle ['XF86MonBrightnessCycle']
+org.gnome.shell.keybindings screen-brightness-down-monitor ['<Shift>XF86MonBrightnessDown']
+org.gnome.shell.keybindings screen-brightness-down ['XF86MonBrightnessDown']
+org.gnome.shell.keybindings screen-brightness-up-monitor ['<Shift>XF86MonBrightnessUp']
+org.gnome.shell.keybindings screen-brightness-up ['XF86MonBrightnessUp']
+org.gnome.shell.keybindings screenshot ['<Shift>Print']
+org.gnome.shell.keybindings screenshot-window ['<Alt>Print']
+org.gnome.shell.keybindings shift-overview-down ['<Super><Alt>Down']
+org.gnome.shell.keybindings shift-overview-up ['<Super><Alt>Up']
+org.gnome.shell.keybindings show-screen-recording-ui ['<Ctrl><Shift><Alt>R']
+org.gnome.shell.keybindings show-screenshot-ui ['Print']
+org.gnome.shell.keybindings switch-to-application-1 ['<Super>1']
+org.gnome.shell.keybindings switch-to-application-2 ['<Super>2']
+org.gnome.shell.keybindings switch-to-application-3 ['<Super>3']
+org.gnome.shell.keybindings switch-to-application-4 ['<Super>4']
+org.gnome.shell.keybindings switch-to-application-5 ['<Super>5']
+org.gnome.shell.keybindings switch-to-application-6 ['<Super>6']
+org.gnome.shell.keybindings switch-to-application-7 ['<Super>7']
+org.gnome.shell.keybindings switch-to-application-8 ['<Super>8']
+org.gnome.shell.keybindings switch-to-application-9 ['<Super>9']
+org.gnome.shell.keybindings toggle-application-view ['<Super>a']
+org.gnome.shell.keybindings toggle-message-tray ['<Super>v', '<Super>m']
+org.gnome.shell.keybindings toggle-overview @as []
+org.gnome.shell.keybindings toggle-quick-settings ['<Super>s']
+org.gnome.shell last-selected-power-profile 'performance'
+org.gnome.shell looking-glass-history @as []
+org.gnome.shell remember-mount-password false
+org.gnome.shell start-in-overview true
+org.gnome.shell.weather automatic-location false
+org.gnome.shell.weather locations @av []
+org.gnome.shell welcome-dialog-last-shown-version '50.1'
+org.gnome.shell.window-switcher app-icon-mode 'both'
+org.gnome.shell.window-switcher current-workspace-only true
+org.gnome.shell.world-clocks locations @av []
+
+### org.gnome.shell.extensions.user-theme
+org.gnome.shell.extensions.user-theme name 'Orchis-Orange-Dark-Compact'
+
+### org.gnome.shell.extensions.dash-to-dock
+org.gnome.shell.extensions.dash-to-dock activate-single-window true
+org.gnome.shell.extensions.dash-to-dock always-center-icons false
+org.gnome.shell.extensions.dash-to-dock animation-time 0.20000000000000001
+org.gnome.shell.extensions.dash-to-dock app-ctrl-hotkey-1 ['<Ctrl><Super>1']
+org.gnome.shell.extensions.dash-to-dock app-ctrl-hotkey-10 ['<Ctrl><Super>0']
+org.gnome.shell.extensions.dash-to-dock app-ctrl-hotkey-2 ['<Ctrl><Super>2']
+org.gnome.shell.extensions.dash-to-dock app-ctrl-hotkey-3 ['<Ctrl><Super>3']
+org.gnome.shell.extensions.dash-to-dock app-ctrl-hotkey-4 ['<Ctrl><Super>4']
+org.gnome.shell.extensions.dash-to-dock app-ctrl-hotkey-5 ['<Ctrl><Super>5']
+org.gnome.shell.extensions.dash-to-dock app-ctrl-hotkey-6 ['<Ctrl><Super>6']
+org.gnome.shell.extensions.dash-to-dock app-ctrl-hotkey-7 ['<Ctrl><Super>7']
+org.gnome.shell.extensions.dash-to-dock app-ctrl-hotkey-8 ['<Ctrl><Super>8']
+org.gnome.shell.extensions.dash-to-dock app-ctrl-hotkey-9 ['<Ctrl><Super>9']
+org.gnome.shell.extensions.dash-to-dock app-hotkey-1 ['<Super>1']
+org.gnome.shell.extensions.dash-to-dock app-hotkey-10 ['<Super>0']
+org.gnome.shell.extensions.dash-to-dock app-hotkey-2 ['<Super>2']
+org.gnome.shell.extensions.dash-to-dock app-hotkey-3 ['<Super>3']
+org.gnome.shell.extensions.dash-to-dock app-hotkey-4 ['<Super>4']
+org.gnome.shell.extensions.dash-to-dock app-hotkey-5 ['<Super>5']
+org.gnome.shell.extensions.dash-to-dock app-hotkey-6 ['<Super>6']
+org.gnome.shell.extensions.dash-to-dock app-hotkey-7 ['<Super>7']
+org.gnome.shell.extensions.dash-to-dock app-hotkey-8 ['<Super>8']
+org.gnome.shell.extensions.dash-to-dock app-hotkey-9 ['<Super>9']
+org.gnome.shell.extensions.dash-to-dock application-counter-overrides-notifications true
+org.gnome.shell.extensions.dash-to-dock apply-custom-theme false
+org.gnome.shell.extensions.dash-to-dock apply-glossy-effect true
+org.gnome.shell.extensions.dash-to-dock app-shift-hotkey-1 ['<Shift><Super>1']
+org.gnome.shell.extensions.dash-to-dock app-shift-hotkey-10 ['<Shift><Super>0']
+org.gnome.shell.extensions.dash-to-dock app-shift-hotkey-2 ['<Shift><Super>2']
+org.gnome.shell.extensions.dash-to-dock app-shift-hotkey-3 ['<Shift><Super>3']
+org.gnome.shell.extensions.dash-to-dock app-shift-hotkey-4 ['<Shift><Super>4']
+org.gnome.shell.extensions.dash-to-dock app-shift-hotkey-5 ['<Shift><Super>5']
+org.gnome.shell.extensions.dash-to-dock app-shift-hotkey-6 ['<Shift><Super>6']
+org.gnome.shell.extensions.dash-to-dock app-shift-hotkey-7 ['<Shift><Super>7']
+org.gnome.shell.extensions.dash-to-dock app-shift-hotkey-8 ['<Shift><Super>8']
+org.gnome.shell.extensions.dash-to-dock app-shift-hotkey-9 ['<Shift><Super>9']
+org.gnome.shell.extensions.dash-to-dock autohide false
+org.gnome.shell.extensions.dash-to-dock autohide-in-fullscreen false
+org.gnome.shell.extensions.dash-to-dock background-color '#14172e'
+org.gnome.shell.extensions.dash-to-dock background-opacity 0.34999999999999998
+org.gnome.shell.extensions.dash-to-dock bolt-support true
+org.gnome.shell.extensions.dash-to-dock click-action 'cycle-windows'
+org.gnome.shell.extensions.dash-to-dock custom-background-color true
+org.gnome.shell.extensions.dash-to-dock customize-alphas false
+org.gnome.shell.extensions.dash-to-dock custom-theme-customize-running-dots false
+org.gnome.shell.extensions.dash-to-dock custom-theme-running-dots-border-color '#ffffff'
+org.gnome.shell.extensions.dash-to-dock custom-theme-running-dots-border-width 0
+org.gnome.shell.extensions.dash-to-dock custom-theme-running-dots-color '#ffffff'
+org.gnome.shell.extensions.dash-to-dock custom-theme-shrink true
+org.gnome.shell.extensions.dash-to-dock dance-urgent-applications true
+org.gnome.shell.extensions.dash-to-dock dash-max-icon-size 36
+org.gnome.shell.extensions.dash-to-dock default-windows-preview-to-open false
+org.gnome.shell.extensions.dash-to-dock disable-overview-on-startup false
+org.gnome.shell.extensions.dash-to-dock dock-fixed false
+org.gnome.shell.extensions.dash-to-dock dock-position 'BOTTOM'
+org.gnome.shell.extensions.dash-to-dock extend-height false
+org.gnome.shell.extensions.dash-to-dock force-straight-corner false
+org.gnome.shell.extensions.dash-to-dock height-fraction 0.90000000000000002
+org.gnome.shell.extensions.dash-to-dock hide-delay 0.20000000000000001
+org.gnome.shell.extensions.dash-to-dock hide-tooltip true
+org.gnome.shell.extensions.dash-to-dock hotkeys-overlay true
+org.gnome.shell.extensions.dash-to-dock hotkeys-show-dock true
+org.gnome.shell.extensions.dash-to-dock hot-keys true
+org.gnome.shell.extensions.dash-to-dock icon-size-fixed false
+org.gnome.shell.extensions.dash-to-dock intellihide false
+org.gnome.shell.extensions.dash-to-dock intellihide-mode 'FOCUS_APPLICATION_WINDOWS'
+org.gnome.shell.extensions.dash-to-dock isolate-locations true
+org.gnome.shell.extensions.dash-to-dock isolate-monitors false
+org.gnome.shell.extensions.dash-to-dock isolate-workspaces false
+org.gnome.shell.extensions.dash-to-dock manualhide false
+org.gnome.shell.extensions.dash-to-dock max-alpha 0.80000000000000004
+org.gnome.shell.extensions.dash-to-dock middle-click-action 'launch'
+org.gnome.shell.extensions.dash-to-dock min-alpha 0.20000000000000001
+org.gnome.shell.extensions.dash-to-dock minimize-shift true
+org.gnome.shell.extensions.dash-to-dock multi-monitor true
+org.gnome.shell.extensions.dash-to-dock preferred-monitor -2
+org.gnome.shell.extensions.dash-to-dock preferred-monitor-by-connector 'HDMI-1'
+org.gnome.shell.extensions.dash-to-dock pressure-threshold 100.0
+org.gnome.shell.extensions.dash-to-dock preview-size-scale 0.0
+org.gnome.shell.extensions.dash-to-dock require-pressure-to-show true
+org.gnome.shell.extensions.dash-to-dock running-indicator-dominant-color false
+org.gnome.shell.extensions.dash-to-dock running-indicator-style 'DOTS'
+org.gnome.shell.extensions.dash-to-dock scroll-action 'do-nothing'
+org.gnome.shell.extensions.dash-to-dock scroll-switch-workspace true
+org.gnome.shell.extensions.dash-to-dock scroll-to-focused-application true
+org.gnome.shell.extensions.dash-to-dock shift-click-action 'minimize'
+org.gnome.shell.extensions.dash-to-dock shift-middle-click-action 'launch'
+org.gnome.shell.extensions.dash-to-dock shortcut ['<Super>q']
+org.gnome.shell.extensions.dash-to-dock shortcut-text '<Super>q'
+org.gnome.shell.extensions.dash-to-dock shortcut-timeout 2.0
+org.gnome.shell.extensions.dash-to-dock show-apps-always-in-the-edge true
+org.gnome.shell.extensions.dash-to-dock show-apps-at-top false
+org.gnome.shell.extensions.dash-to-dock show-delay 0.25
+org.gnome.shell.extensions.dash-to-dock show-dock-urgent-notify true
+org.gnome.shell.extensions.dash-to-dock show-favorites true
+org.gnome.shell.extensions.dash-to-dock show-icons-emblems true
+org.gnome.shell.extensions.dash-to-dock show-icons-notifications-counter true
+org.gnome.shell.extensions.dash-to-dock show-mounts-network false
+org.gnome.shell.extensions.dash-to-dock show-mounts-only-mounted true
+org.gnome.shell.extensions.dash-to-dock show-mounts true
+org.gnome.shell.extensions.dash-to-dock show-running true
+org.gnome.shell.extensions.dash-to-dock show-show-apps-button true
+org.gnome.shell.extensions.dash-to-dock show-trash true
+org.gnome.shell.extensions.dash-to-dock show-windows-preview true
+org.gnome.shell.extensions.dash-to-dock transparency-mode 'FIXED'
+org.gnome.shell.extensions.dash-to-dock unity-backlit-items false
+org.gnome.shell.extensions.dash-to-dock workspace-agnostic-urgent-windows true
+
+### org.gnome.shell.extensions.just-perfection
+org.gnome.shell.extensions.just-perfection accent-color-icon false
+org.gnome.shell.extensions.just-perfection accessibility-menu true
+org.gnome.shell.extensions.just-perfection activities-button true
+org.gnome.shell.extensions.just-perfection alt-tab-icon-size 0
+org.gnome.shell.extensions.just-perfection alt-tab-small-icon-size 0
+org.gnome.shell.extensions.just-perfection alt-tab-window-preview-size 0
+org.gnome.shell.extensions.just-perfection animation 1
+org.gnome.shell.extensions.just-perfection background-menu true
+org.gnome.shell.extensions.just-perfection calendar true
+org.gnome.shell.extensions.just-perfection clock-menu-position 0
+org.gnome.shell.extensions.just-perfection clock-menu-position-offset 0
+org.gnome.shell.extensions.just-perfection clock-menu true
+org.gnome.shell.extensions.just-perfection controls-manager-spacing-size 0
+org.gnome.shell.extensions.just-perfection dash-app-running true
+org.gnome.shell.extensions.just-perfection dash-icon-size 0
+org.gnome.shell.extensions.just-perfection dash-separator true
+org.gnome.shell.extensions.just-perfection dash true
+org.gnome.shell.extensions.just-perfection double-super-to-appgrid true
+org.gnome.shell.extensions.just-perfection events-button true
+org.gnome.shell.extensions.just-perfection invert-calendar-column-items false
+org.gnome.shell.extensions.just-perfection keyboard-layout true
+org.gnome.shell.extensions.just-perfection looking-glass-height 0
+org.gnome.shell.extensions.just-perfection looking-glass-width 0
+org.gnome.shell.extensions.just-perfection max-displayed-search-results 0
+org.gnome.shell.extensions.just-perfection notification-banner-position 1
+org.gnome.shell.extensions.just-perfection osd-position 0
+org.gnome.shell.extensions.just-perfection osd true
+org.gnome.shell.extensions.just-perfection overlay-key true
+org.gnome.shell.extensions.just-perfection panel-button-padding-size 17
+org.gnome.shell.extensions.just-perfection panel-corner-size 0
+org.gnome.shell.extensions.just-perfection panel-icon-size 16
+org.gnome.shell.extensions.just-perfection panel-indicator-padding-size 17
+org.gnome.shell.extensions.just-perfection panel-in-overview false
+org.gnome.shell.extensions.just-perfection panel-notification-icon true
+org.gnome.shell.extensions.just-perfection panel-size 42
+org.gnome.shell.extensions.just-perfection panel true
+org.gnome.shell.extensions.just-perfection power-icon true
+org.gnome.shell.extensions.just-perfection quick-settings-airplane-mode true
+org.gnome.shell.extensions.just-perfection quick-settings-backlight true
+org.gnome.shell.extensions.just-perfection quick-settings-dark-mode true
+org.gnome.shell.extensions.just-perfection quick-settings-do-not-disturb true
+org.gnome.shell.extensions.just-perfection quick-settings-night-light true
+org.gnome.shell.extensions.just-perfection quick-settings true
+org.gnome.shell.extensions.just-perfection ripple-box true
+org.gnome.shell.extensions.just-perfection screen-recording-indicator true
+org.gnome.shell.extensions.just-perfection screen-sharing-indicator true
+org.gnome.shell.extensions.just-perfection search true
+org.gnome.shell.extensions.just-perfection show-apps-button true
+org.gnome.shell.extensions.just-perfection startup-status 1
+org.gnome.shell.extensions.just-perfection support-notifier-showed-version 0
+org.gnome.shell.extensions.just-perfection support-notifier-type 1
+org.gnome.shell.extensions.just-perfection switcher-popup-delay true
+org.gnome.shell.extensions.just-perfection theme false
+org.gnome.shell.extensions.just-perfection top-panel-position 0
+org.gnome.shell.extensions.just-perfection type-to-search true
+org.gnome.shell.extensions.just-perfection weather true
+org.gnome.shell.extensions.just-perfection window-demands-attention-focus false
+org.gnome.shell.extensions.just-perfection window-maximized-on-create true
+org.gnome.shell.extensions.just-perfection window-menu-take-screenshot-button true
+org.gnome.shell.extensions.just-perfection window-menu true
+org.gnome.shell.extensions.just-perfection window-picker-icon true
+org.gnome.shell.extensions.just-perfection window-preview-caption false
+org.gnome.shell.extensions.just-perfection window-preview-close-button true
+org.gnome.shell.extensions.just-perfection workspace-background-corner-size 0
+org.gnome.shell.extensions.just-perfection workspace-peek true
+org.gnome.shell.extensions.just-perfection workspace-popup true
+org.gnome.shell.extensions.just-perfection workspaces-in-app-grid true
+org.gnome.shell.extensions.just-perfection workspace-switcher-should-show false
+org.gnome.shell.extensions.just-perfection workspace-switcher-size 0
+org.gnome.shell.extensions.just-perfection workspace-thumbnail-to-main-view false
+org.gnome.shell.extensions.just-perfection workspace true
+org.gnome.shell.extensions.just-perfection workspace-wrap-around false
+org.gnome.shell.extensions.just-perfection world-clock true
+
+### org.gnome.shell.extensions.simple-pleasures
+org.gnome.shell.extensions.simple-pleasures app-menu-ellipsize-mode 'end'
+org.gnome.shell.extensions.simple-pleasures app-menu-max-width 0
+org.gnome.shell.extensions.simple-pleasures click-to-close-overview true
+org.gnome.shell.extensions.simple-pleasures enable-titlebar-actions false
+org.gnome.shell.extensions.simple-pleasures hide-app-menu-icon true
+org.gnome.shell.extensions.simple-pleasures hide-window-titlebars 'always'
+org.gnome.shell.extensions.simple-pleasures hot-edge-fallback-timeout 250
+org.gnome.shell.extensions.simple-pleasures hot-edge false
+org.gnome.shell.extensions.simple-pleasures hot-edge-pressure-threshold 150
+org.gnome.shell.extensions.simple-pleasures hot-edge-primary-monitor-only false
+org.gnome.shell.extensions.simple-pleasures hot-edge-show-ripple true
+org.gnome.shell.extensions.simple-pleasures hot-edge-size 100
+org.gnome.shell.extensions.simple-pleasures hot-edge-suppress-drag true
+org.gnome.shell.extensions.simple-pleasures hot-edge-suppress-fullscreen true
+org.gnome.shell.extensions.simple-pleasures icon-scale-workaround true
+org.gnome.shell.extensions.simple-pleasures keep-favorites-in-app-grid true
+org.gnome.shell.extensions.simple-pleasures no-favorite-notifications true
+org.gnome.shell.extensions.simple-pleasures no-window-ready-notifications true
+org.gnome.shell.extensions.simple-pleasures panel-corners false
+org.gnome.shell.extensions.simple-pleasures panel-left-corner-color '#000000'
+org.gnome.shell.extensions.simple-pleasures panel-right-corner-color '#000000'
+org.gnome.shell.extensions.simple-pleasures primary-input-on-lock-screen false
+org.gnome.shell.extensions.simple-pleasures screen-corners false
+org.gnome.shell.extensions.simple-pleasures show-appmenu-button false
+org.gnome.shell.extensions.simple-pleasures show-overview-on-startup true
+org.gnome.shell.extensions.simple-pleasures show-window-buttons 'always'
+org.gnome.shell.extensions.simple-pleasures show-window-title 'never'
+org.gnome.shell.extensions.simple-pleasures window-buttons-placement 'left'
+org.gnome.shell.extensions.simple-pleasures window-buttons-theme 'yaru'
+org.gnome.shell.extensions.simple-pleasures workspace-wraparound true
+
+### org.gnome.shell.extensions.hidetopbar
+org.gnome.shell.extensions.hidetopbar animation-time-autohide 0.20000000000000001
+org.gnome.shell.extensions.hidetopbar animation-time-overview 0.40000000000000002
+org.gnome.shell.extensions.hidetopbar enable-active-window false
+org.gnome.shell.extensions.hidetopbar enable-intellihide true
+org.gnome.shell.extensions.hidetopbar hot-corner false
+org.gnome.shell.extensions.hidetopbar keep-round-corners false
+org.gnome.shell.extensions.hidetopbar mouse-sensitive-fullscreen-window true
+org.gnome.shell.extensions.hidetopbar mouse-sensitive true
+org.gnome.shell.extensions.hidetopbar mouse-triggers-overview false
+org.gnome.shell.extensions.hidetopbar pressure-threshold 100
+org.gnome.shell.extensions.hidetopbar pressure-timeout 1000
+org.gnome.shell.extensions.hidetopbar shortcut-delay 1.0
+org.gnome.shell.extensions.hidetopbar shortcut-keybind @as []
+org.gnome.shell.extensions.hidetopbar shortcut-toggles true
+org.gnome.shell.extensions.hidetopbar show-in-overview true
+
+### org.gnome.shell.extensions.blur-my-shell.*
+org.gnome.shell.extensions.blur-my-shell.appfolder blur-behind-folders false
+org.gnome.shell.extensions.blur-my-shell.appfolder blur true
+org.gnome.shell.extensions.blur-my-shell.appfolder brightness 0.59999999999999998
+org.gnome.shell.extensions.blur-my-shell.appfolder customize false
+org.gnome.shell.extensions.blur-my-shell.appfolder pipeline-auto-mode false
+org.gnome.shell.extensions.blur-my-shell.appfolder pipeline-dark 'pipeline_default'
+org.gnome.shell.extensions.blur-my-shell.appfolder pipeline-light 'pipeline_default_light'
+org.gnome.shell.extensions.blur-my-shell.appfolder pipeline 'pipeline_liquid_glass'
+org.gnome.shell.extensions.blur-my-shell.appfolder sigma 30
+org.gnome.shell.extensions.blur-my-shell.appfolder style-dialogs 0
+org.gnome.shell.extensions.blur-my-shell.applications blacklist @as []
+org.gnome.shell.extensions.blur-my-shell.applications blur false
+org.gnome.shell.extensions.blur-my-shell.applications blur-menus true
+org.gnome.shell.extensions.blur-my-shell.applications blur-on-overview true
+org.gnome.shell.extensions.blur-my-shell.applications brightness 1.0
+org.gnome.shell.extensions.blur-my-shell.applications corner-radius 15
+org.gnome.shell.extensions.blur-my-shell.applications corner-when-maximized false
+org.gnome.shell.extensions.blur-my-shell.applications customize true
+org.gnome.shell.extensions.blur-my-shell.applications dynamic-opacity false
+org.gnome.shell.extensions.blur-my-shell.applications enable-all true
+org.gnome.shell.extensions.blur-my-shell.applications menu-corner-radius 0
+org.gnome.shell.extensions.blur-my-shell.applications opacity 249
+org.gnome.shell.extensions.blur-my-shell.applications pipeline-auto-mode true
+org.gnome.shell.extensions.blur-my-shell.applications pipeline-dark 'pipeline_default'
+org.gnome.shell.extensions.blur-my-shell.applications pipeline-light 'pipeline_default_light'
+org.gnome.shell.extensions.blur-my-shell.applications pipeline 'pipeline_liquid_glass'
+org.gnome.shell.extensions.blur-my-shell.applications rounded-corners 0
+org.gnome.shell.extensions.blur-my-shell.applications sigma 30
+org.gnome.shell.extensions.blur-my-shell.applications static-blur true
+org.gnome.shell.extensions.blur-my-shell.applications unblur-when-fullscreen false
+org.gnome.shell.extensions.blur-my-shell.applications whitelist ['org.gnome.Ptyxis', 'ptyxis', 'dev.ptyxis.Ptyxis']
+org.gnome.shell.extensions.blur-my-shell brightness 0.59999999999999998
+org.gnome.shell.extensions.blur-my-shell.coverflow-alt-tab blur true
+org.gnome.shell.extensions.blur-my-shell.coverflow-alt-tab pipeline-auto-mode true
+org.gnome.shell.extensions.blur-my-shell.coverflow-alt-tab pipeline-dark 'pipeline_default'
+org.gnome.shell.extensions.blur-my-shell.coverflow-alt-tab pipeline-light 'pipeline_default_light'
+org.gnome.shell.extensions.blur-my-shell.coverflow-alt-tab pipeline 'pipeline_default'
+org.gnome.shell.extensions.blur-my-shell.dash-to-dock blur true
+org.gnome.shell.extensions.blur-my-shell.dash-to-dock brightness 0.59999999999999998
+org.gnome.shell.extensions.blur-my-shell.dash-to-dock customize false
+org.gnome.shell.extensions.blur-my-shell.dash-to-dock override-background true
+org.gnome.shell.extensions.blur-my-shell.dash-to-dock pipeline-auto-mode false
+org.gnome.shell.extensions.blur-my-shell.dash-to-dock pipeline-dark 'pipeline_default'
+org.gnome.shell.extensions.blur-my-shell.dash-to-dock pipeline-light 'pipeline_default_light'
+org.gnome.shell.extensions.blur-my-shell.dash-to-dock pipeline 'pipeline_liquid_glass'
+org.gnome.shell.extensions.blur-my-shell.dash-to-dock sigma 30
+org.gnome.shell.extensions.blur-my-shell.dash-to-dock static-blur true
+org.gnome.shell.extensions.blur-my-shell.dash-to-dock style-dash-to-dock 2
+org.gnome.shell.extensions.blur-my-shell.dash-to-dock unblur-in-overview true
+org.gnome.shell.extensions.blur-my-shell.dash-to-panel blur-original-panel true
+org.gnome.shell.extensions.blur-my-shell debug false
+org.gnome.shell.extensions.blur-my-shell.hidetopbar compatibility false
+org.gnome.shell.extensions.blur-my-shell.lockscreen blur true
+org.gnome.shell.extensions.blur-my-shell.lockscreen pipeline-auto-mode false
+org.gnome.shell.extensions.blur-my-shell.lockscreen pipeline-dark 'pipeline_default'
+org.gnome.shell.extensions.blur-my-shell.lockscreen pipeline-light 'pipeline_default_light'
+org.gnome.shell.extensions.blur-my-shell.lockscreen pipeline 'pipeline_default'
+org.gnome.shell.extensions.blur-my-shell.overview blur true
+org.gnome.shell.extensions.blur-my-shell.overview pipeline-auto-mode true
+org.gnome.shell.extensions.blur-my-shell.overview pipeline-dark 'pipeline_default'
+org.gnome.shell.extensions.blur-my-shell.overview pipeline-light 'pipeline_default_light'
+org.gnome.shell.extensions.blur-my-shell.overview pipeline 'pipeline_default'
+org.gnome.shell.extensions.blur-my-shell.overview style-components 3
+org.gnome.shell.extensions.blur-my-shell.overview workspace-corner-radius 0
+org.gnome.shell.extensions.blur-my-shell.panel blur true
+org.gnome.shell.extensions.blur-my-shell.panel brightness 0.59999999999999998
+org.gnome.shell.extensions.blur-my-shell.panel corner-radius 0
+org.gnome.shell.extensions.blur-my-shell.panel customize false
+org.gnome.shell.extensions.blur-my-shell.panel force-light-text false
+org.gnome.shell.extensions.blur-my-shell.panel gradient-panel false
+org.gnome.shell.extensions.blur-my-shell.panel gradient-panel-mode 0
+org.gnome.shell.extensions.blur-my-shell.panel match-theme-in-overview false
+org.gnome.shell.extensions.blur-my-shell.panel override-background-dynamically false
+org.gnome.shell.extensions.blur-my-shell.panel override-background-dynamically-mode 1
+org.gnome.shell.extensions.blur-my-shell.panel override-background true
+org.gnome.shell.extensions.blur-my-shell.panel pipeline-auto-mode false
+org.gnome.shell.extensions.blur-my-shell.panel pipeline-dark 'pipeline_default'
+org.gnome.shell.extensions.blur-my-shell.panel pipeline-light 'pipeline_default_light'
+org.gnome.shell.extensions.blur-my-shell.panel pipeline 'pipeline_liquid_glass'
+org.gnome.shell.extensions.blur-my-shell.panel rounded-corners 0
+org.gnome.shell.extensions.blur-my-shell.panel sigma 30
+org.gnome.shell.extensions.blur-my-shell.panel static-blur true
+org.gnome.shell.extensions.blur-my-shell.panel style-panel 4
+org.gnome.shell.extensions.blur-my-shell.panel unblur-in-overview true
+org.gnome.shell.extensions.blur-my-shell pipelines {'pipeline_default': {'name': <'Default'>, 'effects': <[<{'type': <'dual_kawase_blur'>, 'id': <'effect_000000000000'>, 'params': <{'unscaled_radius': <30>, 'brightness': <0.59999999999999998>}>}>]>}, 'pipeline_default_light': {'name': <'Default (Light mode)'>, 'effects': <[<{'type': <'dual_kawase_blur'>, 'id': <'effect_default_light_blur'>, 'params': <{'unscaled_radius': <30>, 'brightness': <1>}>}>, <{'type': <'color'>, 'id': <'effect_default_light_color'>, 'params': <{'color': <(1.0, 1.0, 1.0, 0.5)>, 'blend_mode': <3>}>}>]>}, 'pipeline_liquid_glass': {'name': <'Liquid Glass'>, 'effects': <[<{'type': <'luminosity'>, 'id': <'effect_liquid_glass_luminosity'>, 'params': <{'saturation_multiplicator': <1.1000000000000001>}>}>, <{'type': <'refraction'>, 'id': <'effect_liquid_glass_refraction'>, 'params': <{'tint': <0>}>}>, <{'type': <'noise'>, 'id': <'effect_liquid_glass_noise'>, 'params': <{'noise': <0.10000000000000001>}>}>]>}, 'pipeline_vapor_glass': {'name': <'Vapor Glass'>, 'effects': <[<{'type': <'luminosity'>, 'id': <'effect_vapor_glass_luminosity'>, 'params': <{'saturation_multiplicator': <1.1000000000000001>}>}>, <{'type': <'wave'>, 'id': <'effect_vapor_glass_wave'>}>, <{'type': <'refraction'>, 'id': <'effect_vapor_glass_refraction'>, 'params': <{'tint': <0>}>}>, <{'type': <'noise'>, 'id': <'effect_vapor_glass_noise'>, 'params': <{'noise': <0.10000000000000001>}>}>]>}, 'pipeline_classic_light_background': {'name': <'Classic Light Background'>, 'effects': <[<{'type': <'dual_kawase_blur'>, 'id': <'effect_classic_light_blur'>, 'params': <{'unscaled_radius': <30>, 'brightness': <0.59999999999999998>}>}>, <{'type': <'color'>, 'id': <'effect_classic_light_color'>, 'params': <{'color': <(1.0, 1.0, 1.0, 0.25)>, 'blend_mode': <17>}>}>]>}, 'pipeline_classic_dark_background': {'name': <'Classic Dark Background'>, 'effects': <[<{'type': <'dual_kawase_blur'>, 'id': <'effect_classic_dark_blur'>, 'params': <{'unscaled_radius': <30>, 'brightness': <0.59999999999999998>}>}>, <{'type': <'color'>, 'id': <'effect_classic_dark_color'>, 'params': <{'color': <(0.40000000000000002, 0.40000000000000002, 0.40000000000000002, 0.34999999999999998)>, 'blend_mode': <17>}>}>]>}}
+org.gnome.shell.extensions.blur-my-shell.popup blur-behind-dialogs true
+org.gnome.shell.extensions.blur-my-shell.popup blur-calendar true
+org.gnome.shell.extensions.blur-my-shell.popup blur-candidates true
+org.gnome.shell.extensions.blur-my-shell.popup blur-dialogs true
+org.gnome.shell.extensions.blur-my-shell.popup blur-keyboard true
+org.gnome.shell.extensions.blur-my-shell.popup blur-menus true
+org.gnome.shell.extensions.blur-my-shell.popup blur-notifications true
+org.gnome.shell.extensions.blur-my-shell.popup blur-osds true
+org.gnome.shell.extensions.blur-my-shell.popup blur-quick-settings true
+org.gnome.shell.extensions.blur-my-shell.popup blur-resize-popups true
+org.gnome.shell.extensions.blur-my-shell.popup blur-screenshot true
+org.gnome.shell.extensions.blur-my-shell.popup blur-submenus true
+org.gnome.shell.extensions.blur-my-shell.popup blur-switchers true
+org.gnome.shell.extensions.blur-my-shell.popup blur true
+org.gnome.shell.extensions.blur-my-shell.popup brightness 0.59999999999999998
+org.gnome.shell.extensions.blur-my-shell.popup calendar-corner-radius 14
+org.gnome.shell.extensions.blur-my-shell.popup candidate-corner-radius 12
+org.gnome.shell.extensions.blur-my-shell.popup corner-radius 12
+org.gnome.shell.extensions.blur-my-shell.popup dialog-corner-radius 12
+org.gnome.shell.extensions.blur-my-shell.popup menu-corner-radius 12
+org.gnome.shell.extensions.blur-my-shell.popup notification-corner-radius 12
+org.gnome.shell.extensions.blur-my-shell.popup osd-corner-radius 14
+org.gnome.shell.extensions.blur-my-shell.popup osd-window-corner-radius 48
+org.gnome.shell.extensions.blur-my-shell.popup osk-corner-radius 0
+org.gnome.shell.extensions.blur-my-shell.popup override-background false
+org.gnome.shell.extensions.blur-my-shell.popup pipeline-auto-mode false
+org.gnome.shell.extensions.blur-my-shell.popup pipeline-dark 'pipeline_default'
+org.gnome.shell.extensions.blur-my-shell.popup pipeline-light 'pipeline_default_light'
+org.gnome.shell.extensions.blur-my-shell.popup pipeline 'pipeline_default'
+org.gnome.shell.extensions.blur-my-shell.popup preserve-shell-theme false
+org.gnome.shell.extensions.blur-my-shell.popup quick-settings-corner-radius 16
+org.gnome.shell.extensions.blur-my-shell.popup resize-popup-corner-radius 12
+org.gnome.shell.extensions.blur-my-shell.popup rounded-corners 0
+org.gnome.shell.extensions.blur-my-shell.popup screenshot-corner-radius 16
+org.gnome.shell.extensions.blur-my-shell.popup sigma 30
+org.gnome.shell.extensions.blur-my-shell.popup static-blur false
+org.gnome.shell.extensions.blur-my-shell.popup style-popup 2
+org.gnome.shell.extensions.blur-my-shell.popup submenu-corner-radius 12
+org.gnome.shell.extensions.blur-my-shell power-saver true
+org.gnome.shell.extensions.blur-my-shell rounded-blur-notice-dismissed false
+org.gnome.shell.extensions.blur-my-shell.screenshot blur true
+org.gnome.shell.extensions.blur-my-shell.screenshot pipeline-auto-mode false
+org.gnome.shell.extensions.blur-my-shell.screenshot pipeline-dark 'pipeline_default'
+org.gnome.shell.extensions.blur-my-shell.screenshot pipeline-light 'pipeline_default_light'
+org.gnome.shell.extensions.blur-my-shell.screenshot pipeline 'pipeline_liquid_glass'
+org.gnome.shell.extensions.blur-my-shell settings-version 15
+org.gnome.shell.extensions.blur-my-shell sigma 30
+org.gnome.shell.extensions.blur-my-shell.window-list blur true
+org.gnome.shell.extensions.blur-my-shell.window-list brightness 0.59999999999999998
+org.gnome.shell.extensions.blur-my-shell.window-list customize false
+org.gnome.shell.extensions.blur-my-shell.window-list pipeline-auto-mode true
+org.gnome.shell.extensions.blur-my-shell.window-list pipeline-dark 'pipeline_default'
+org.gnome.shell.extensions.blur-my-shell.window-list pipeline-light 'pipeline_default_light'
+org.gnome.shell.extensions.blur-my-shell.window-list pipeline 'pipeline_default'
+org.gnome.shell.extensions.blur-my-shell.window-list sigma 30
+
