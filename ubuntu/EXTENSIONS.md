@@ -16,7 +16,7 @@ Ubuntu 26.04.1 LTS · GNOME Shell 50.1 · Wayland · recorded **2026-12-22**
 | User Themes (`user-theme@gnome-shell-extensions.gcampax.github.com`) | apt `gnome-shell-extension-user-theme` | Active | Loads `Orchis-Orange-Dark-Compact` shell theme |
 | AppIndicator Support (`appindicatorsupport@rgcjonas.gmail.com`) | 66 | Active | Tray icons support |
 | Rounded Window Corners Reborn (`rounded-window-corners@fxgn`) | 25 | Installed, **disabled** (in `disabled-extensions`) | Not used; no rounded-corner window effect |
-| `GPaste@gnome-shell-extensions.gnome.org` | — | Stale entry in `enabled-extensions` | Extension not installed; leftover from earlier clipboard setup. `gpaste-2` package is not installed |
+| `GPaste@gnome-shell-extensions.gnome.org` | — | Removed from `enabled-extensions` 2026-12-23 | Was a stale entry leftover from earlier clipboard setup; extension/`gpaste-2` package not installed |
 | Ubuntu system extensions (`ding`, `ubuntu-dock`, `ubuntu-appindicators`, `tiling-assistant`, `web-search-provider`, `snapd-*`) | system | Disabled list | Kept off in favour of the user extensions above |
 
 ## System packages added
@@ -55,5 +55,5 @@ Ubuntu 26.04.1 LTS · GNOME Shell 50.1 · Wayland · recorded **2026-12-22**
 ## Reinstall notes
 
 - EGO extensions: install from extensions.gnome.org / Extension Manager; Hide Top Bar and Simple Pleasures were installed user-locally from source zips.
-- Restore local settings on this machine: `./apply/current.sh` (from `ubuntu/`; backs up overwritten files; loads `configs/blur_my_shell/dconf.txt` + `configs/ptyxis/dconf.txt`).
+- Restore local settings on this machine: `cd ubuntu/ansible && ansible-playbook --check --diff site.yml` (preview), then `ansible-playbook site.yml` (backs up overwritten files; loads `configs/blur_my_shell/dconf.txt` + `configs/ptyxis/dconf.txt`; see `ansible/README.md`).
 - Historical setup steps: `apply/settings.sh` and `apply/history/v2.sh` … `apply/history/v21.sh` (mapping in `apply/README.md`; scripts are kept as history, not guaranteed idempotent).

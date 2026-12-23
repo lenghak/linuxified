@@ -1,6 +1,6 @@
 # Ubuntu 26.04 — current state snapshot
 
-Recorded **2026-12-22** on `lenghak`'s desktop. This is the source of truth for the current machine state; the scripts under `apply/` (`apply/history/v*.sh`) are historical logs of how the setup evolved.
+Recorded **2026-12-22** on `lenghak`'s desktop. This is the source of truth for the current machine state; `ansible/` is the declarative apply path (verified idempotent 2026-12-23, which also refreshed the blur-my-shell schema copy and removed the stale GPaste UUID from `enabled-extensions`), and the scripts under `apply/` (`apply/settings.sh`, `apply/history/v*.sh`) are historical logs of how the setup evolved.
 
 ## System
 
@@ -50,8 +50,9 @@ mediacontrols@GitPowerInc.github.com
 undecorate@sun.wxg@gmail.com
 user-theme@gnome-shell-extensions.gcampax.github.com
 appindicatorsupport@rgcjonas.gmail.com
-GPaste@gnome-shell-extensions.gnome.org   <-- stale entry, extension is not installed (harmless)
 ```
+
+(`GPaste@gnome-shell-extensions.gnome.org` was a stale entry recorded in the 2026-12-22 snapshot; the 2026-12-23 Ansible apply removed it.)
 
 Disabled list: `snapd-prompting@canonical.com`, `snapd-search-provider@canonical.com`, `ubuntu-dock@ubuntu.com`, `tiling-assistant@ubuntu.com`, `web-search-provider@ubuntu.com`, `ubuntu-appindicators@ubuntu.com`, `ding@rastersoft.com`, `rounded-window-corners@fxgn`.
 

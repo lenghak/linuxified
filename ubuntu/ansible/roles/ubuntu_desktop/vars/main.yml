@@ -1,0 +1,143 @@
+---
+# Paths (derived from the repo layout; run from ubuntu/ansible/ or set ANSIBLE_CONFIG)
+repo_root: "{{ playbook_dir | dirname | dirname }}"
+home: "{{ ansible_facts.env.HOME }}"
+extensions_dir: "{{ home }}/.local/share/gnome-shell/extensions"
+schemas_dir: "{{ home }}/.local/share/glib-2.0/schemas"
+
+# Config files copied from the repo (src is relative to repo root, dest to $HOME)
+config_files:
+  - src: shared/starship.toml
+    dest: .config/starship.toml
+  - src: shared/shell/bashrc
+    dest: .bashrc
+  - src: shared/shell/blerc
+    dest: .blerc
+  - src: shared/shell/inputrc
+    dest: .inputrc
+  - src: shared/winc/config.json
+    dest: .config/winc/config.json
+  - src: ubuntu/configs/gtk/3.0/gtk.css
+    dest: .config/gtk-3.0/gtk.css
+  - src: ubuntu/configs/gtk/4.0/gtk.css
+    dest: .config/gtk-4.0/gtk.css
+  - src: ubuntu/configs/mimeapps.list
+    dest: .config/mimeapps.list
+  - src: ubuntu/configs/ptyxis/Sunset.palette
+    dest: .local/share/ptyxis/palettes/Sunset.palette
+
+# dconf dumps loaded wholesale when the current dump differs
+dconf_dumps:
+  - path: /org/gnome/shell/extensions/blur-my-shell/
+    file: ubuntu/configs/blur_my_shell/dconf.txt
+  - path: /org/gnome/Ptyxis/
+    file: ubuntu/configs/ptyxis/dconf.txt
+
+# GSettings schema id -> dconf base path (so settings below stay readable)
+schema_paths:
+  org.gnome.desktop.interface: /org/gnome/desktop/interface/
+  org.gnome.desktop.wm.keybindings: /org/gnome/desktop/wm/keybindings/
+  org.gnome.mutter: /org/gnome/mutter/
+  org.gnome.shell: /org/gnome/shell/
+  org.gnome.shell.extensions.user-theme: /org/gnome/shell/extensions/user-theme/
+  org.gnome.shell.extensions.dash-to-dock: /org/gnome/shell/extensions/dash-to-dock/
+  org.gnome.shell.extensions.just-perfection: /org/gnome/shell/extensions/just-perfection/
+  org.gnome.shell.extensions.simple-pleasures: /org/gnome/shell/extensions/simple-pleasures/
+  org.gnome.shell.extensions.hidetopbar: /org/gnome/shell/extensions/hidetopbar/
+
+# Values are GVariant text (same quoting as `gsettings set` / `dconf write`).
+# Strings need single quotes inside the YAML string, e.g. "'orange'".
+dconf_settings:
+  # Interface / theme / fonts
+  - schema: org.gnome.desktop.interface
+    key: gtk-theme
+    value: "'Orchis-Orange-Dark-Compact'"
+  - schema: org.gnome.desktop.interface
+    key: icon-theme
+    value: "'Colloid-Orange'"
+  - schema: org.gnome.desktop.interface
+    key: cursor-theme
+    value: "'Bibata-Modern-Ice'"
+  - schema: org.gnome.desktop.interface
+    key: cursor-size
+    value: 24
+  - schema: org.gnome.desktop.interface
+    key: accent-color
+    value: "'orange'"
+  - schema: org.gnome.desktop.interface
+    key: color-scheme
+    value: "'default'"
+  - schema: org.gnome.desktop.interface
+    key: font-name
+    value: "'JetBrainsMono Nerd Font Medium 11'"
+  - schema: org.gnome.desktop.interface
+    key: document-font-name
+    value: "'GoogleSansCode Nerd Font Medium 11'"
+  - schema: org.gnome.desktop.interface
+    key: monospace-font-name
+    value: "'GoogleSansCode Nerd Font Semi-Bold 11'"
+  - schema: org.gnome.desktop.interface
+    key: text-scaling-factor
+    value: 1.15
+
+  # Shell theme + enabled extensions
+  - schema: org.gnome.shell.extensions.user-theme
+    key: name
+    value: "'Orchis-Orange-Dark-Compact'"
+  - schema: org.gnome.shell
+    key: enabled-extensions
+    value: >-
+      ['blur-my-shell@aunetx', 'just-perfection-desktop@just-perfection',
+      'dash-to-dock@micxgx.gmail.com', 'hidetopbar@mathieu.bidon.ca',
+      'simplepleasures@somepaulo.github.io', 'mediacontrols@GitPowerInc.github.com',
+      'undecorate@sun.wxg@gmail.com', 'user-theme@gnome-shell-extensions.gcampax.github.com',
+      'appindicatorsupport@rgcjonas.gmail.com']
+
+  # Dash to Dock
+  - { schema: org.gnome.shell.extensions.dash-to-dock, key: dock-position, value: "'BOTTOM'" }
+  - { schema: org.gnome.shell.extensions.dash-to-dock, key: extend-height, value: false }
+  - { schema: org.gnome.shell.extensions.dash-to-dock, key: dash-max-icon-size, value: 36 }
+  - { schema: org.gnome.shell.extensions.dash-to-dock, key: transparency-mode, value: "'FIXED'" }
+  - { schema: org.gnome.shell.extensions.dash-to-dock, key: custom-background-color, value: true }
+  - { schema: org.gnome.shell.extensions.dash-to-dock, key: background-color, value: "'#14172e'" }
+  - { schema: org.gnome.shell.extensions.dash-to-dock, key: background-opacity, value: 0.35 }
+  - { schema: org.gnome.shell.extensions.dash-to-dock, key: running-indicator-style, value: "'DOTS'" }
+  - { schema: org.gnome.shell.extensions.dash-to-dock, key: autohide, value: false }
+  - { schema: org.gnome.shell.extensions.dash-to-dock, key: intellihide, value: false }
+  - { schema: org.gnome.shell.extensions.dash-to-dock, key: apply-custom-theme, value: false }
+  - { schema: org.gnome.shell.extensions.dash-to-dock, key: show-show-apps-button, value: true }
+  - { schema: org.gnome.shell.extensions.dash-to-dock, key: click-action, value: "'cycle-windows'" }
+  - { schema: org.gnome.shell.extensions.dash-to-dock, key: shortcut, value: "['<Super>q']" }
+
+  # Just Perfection
+  - { schema: org.gnome.shell.extensions.just-perfection, key: panel-size, value: 42 }
+  - { schema: org.gnome.shell.extensions.just-perfection, key: panel-button-padding-size, value: 17 }
+  - { schema: org.gnome.shell.extensions.just-perfection, key: panel-indicator-padding-size, value: 17 }
+  - { schema: org.gnome.shell.extensions.just-perfection, key: panel-icon-size, value: 16 }
+  - { schema: org.gnome.shell.extensions.just-perfection, key: window-preview-caption, value: false }
+  - { schema: org.gnome.shell.extensions.just-perfection, key: window-menu, value: true }
+  - { schema: org.gnome.shell.extensions.just-perfection, key: animation, value: 1 }
+  - { schema: org.gnome.shell.extensions.just-perfection, key: startup-status, value: 1 }
+
+  # Simple Pleasures
+  - { schema: org.gnome.shell.extensions.simple-pleasures, key: hide-window-titlebars, value: "'always'" }
+  - { schema: org.gnome.shell.extensions.simple-pleasures, key: show-window-title, value: "'never'" }
+  - { schema: org.gnome.shell.extensions.simple-pleasures, key: show-window-buttons, value: "'always'" }
+  - { schema: org.gnome.shell.extensions.simple-pleasures, key: window-buttons-placement, value: "'left'" }
+  - { schema: org.gnome.shell.extensions.simple-pleasures, key: window-buttons-theme, value: "'yaru'" }
+  - { schema: org.gnome.shell.extensions.simple-pleasures, key: hide-app-menu-icon, value: true }
+  - { schema: org.gnome.shell.extensions.simple-pleasures, key: enable-titlebar-actions, value: false }
+  - { schema: org.gnome.shell.extensions.simple-pleasures, key: panel-corners, value: false }
+  - { schema: org.gnome.shell.extensions.simple-pleasures, key: screen-corners, value: false }
+  - { schema: org.gnome.shell.extensions.simple-pleasures, key: show-appmenu-button, value: false }
+  - { schema: org.gnome.shell.extensions.simple-pleasures, key: hot-edge, value: false }
+
+  # Hide Top Bar
+  - { schema: org.gnome.shell.extensions.hidetopbar, key: enable-intellihide, value: true }
+  - { schema: org.gnome.shell.extensions.hidetopbar, key: enable-active-window, value: false }
+  - { schema: org.gnome.shell.extensions.hidetopbar, key: mouse-sensitive, value: true }
+  - { schema: org.gnome.shell.extensions.hidetopbar, key: show-in-overview, value: true }
+
+  # Misc
+  - { schema: org.gnome.desktop.wm.keybindings, key: activate-window-menu, value: "['<Alt>space']" }
+  - { schema: org.gnome.mutter, key: experimental-features, value: "['scale-monitor-framebuffer', 'xwayland-native-scaling']" }

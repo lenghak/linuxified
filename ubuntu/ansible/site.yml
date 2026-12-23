@@ -1,0 +1,6 @@
+---
+- name: Apply recorded Ubuntu desktop setup
+  hosts: localhost
+  gather_facts: true
+  roles:
+    - ubuntu_desktop

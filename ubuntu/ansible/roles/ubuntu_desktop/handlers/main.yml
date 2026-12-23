@@ -1,0 +1,6 @@
+---
+- name: Compile local GLib schemas
+  ansible.builtin.command:
+    argv:
+      - glib-compile-schemas
+      - "{{ schemas_dir }}"

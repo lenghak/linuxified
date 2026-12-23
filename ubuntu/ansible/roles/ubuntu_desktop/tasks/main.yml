@@ -1,0 +1,12 @@
+---
+- name: Make extension schemas visible to gsettings
+  ansible.builtin.import_tasks: schemas.yml
+
+- name: Copy recorded config files
+  ansible.builtin.import_tasks: configs.yml
+
+- name: Load recorded dconf snapshots
+  ansible.builtin.import_tasks: dconf.yml
+
+- name: Apply recorded GNOME settings
+  ansible.builtin.import_tasks: settings.yml

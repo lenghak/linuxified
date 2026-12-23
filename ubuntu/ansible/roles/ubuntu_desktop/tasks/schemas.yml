@@ -1,0 +1,21 @@
+---
+- name: Create local GLib schema directory
+  ansible.builtin.file:
+    path: "{{ schemas_dir }}"
+    state: directory
+
+- name: Find extension schemas
+  ansible.builtin.find:
+    paths: "{{ extensions_dir }}"
+    patterns: "*.gschema.xml"
+    recurse: true
+  register: extension_schemas
+
+- name: Copy extension schemas into local schema directory
+  ansible.builtin.copy:
+    src: "{{ item.path }}"
+    dest: "{{ schemas_dir }}/{{ item.path | basename }}"
+  loop: "{{ extension_schemas.files }}"
+  loop_control:
+    label: "{{ item.path | basename }}"
+  notify: Compile local GLib schemas

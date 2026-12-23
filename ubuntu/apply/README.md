@@ -1,10 +1,9 @@
-# Ubuntu apply scripts
+# Ubuntu apply scripts (historical)
 
-Scripts are grouped here by role. No dashed filenames; history versions live under `history/`.
+**The current apply path is the Ansible role in [`../ansible/`](../ansible/).** The scripts here are kept as a log of how the desktop evolved; no dashed filenames, history versions live under `history/`.
 
 | Script | Role |
 |---|---|
-| `current.sh` | **Use this.** Applies the recorded state from `../STATE.md` / `../configs/` (backs up overwritten files, loads dconf snapshots, sets gsettings) |
 | `settings.sh` | Original first-pass apply script (theme, dock, Blur my Shell, titlebars, Hide Top Bar) — kept as history |
 | `history/v2.sh` | Remove Workspace Indicator; 95% transparency; dock spacing tokens; hide GTK headerbars; OpenCode clip |
 | `history/v3.sh` | Collapse GTK headerbar allocation; revert OpenCode clip; Hide Top Bar active-window off |
@@ -28,6 +27,6 @@ Scripts are grouped here by role. No dashed filenames; history versions live und
 
 Notes:
 
-- `settings.sh` and `history/v*.sh` are a historical log of how the desktop evolved; they are **not** guaranteed idempotent. Current state lives in `../STATE.md` and `../configs/`.
-- `current.sh` resolves paths relative to its own location, so run it from anywhere: `ubuntu/apply/current.sh` (or `cd ubuntu/apply && ./current.sh`).
+- `settings.sh` and `history/v*.sh` are a historical log of how the desktop evolved; they are **not** guaranteed idempotent. Current state lives in `../STATE.md` and `../configs/`; apply it with `cd ubuntu/ansible && ansible-playbook site.yml`.
+- The old Bash `current.sh` was removed when the declarative Ansible role replaced it; it remains in git history.
 - For the OpenCode frameless patch see `../patch/linux_frame.py` and `../README.md`.

@@ -1,0 +1,17 @@
+---
+- name: Create destination directories
+  ansible.builtin.file:
+    path: "{{ home }}/{{ item.dest | dirname }}"
+    state: directory
+  loop: "{{ config_files }}"
+  loop_control:
+    label: "{{ item.dest | dirname }}"
+
+- name: Copy config files (Ansible keeps timestamped backups)
+  ansible.builtin.copy:
+    src: "{{ repo_root }}/{{ item.src }}"
+    dest: "{{ home }}/{{ item.dest }}"
+    backup: true
+  loop: "{{ config_files }}"
+  loop_control:
+    label: "{{ item.dest }}"

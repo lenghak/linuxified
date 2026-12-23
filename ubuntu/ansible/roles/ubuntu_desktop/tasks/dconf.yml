@@ -1,0 +1,29 @@
+---
+- name: Read current dconf snapshots
+  ansible.builtin.command:
+    argv:
+      - dconf
+      - dump
+      - "{{ item.path }}"
+  register: dconf_current
+  changed_when: false
+  check_mode: false
+  loop: "{{ dconf_dumps }}"
+  loop_control:
+    label: "{{ item.path }}"
+
+- name: Load dconf snapshots that differ
+  ansible.builtin.command:
+    argv:
+      - dconf
+      - load
+      - "{{ item.path }}"
+    stdin: "{{ lookup('ansible.builtin.file', repo_root ~ '/' ~ item.file) }}"
+  when: >-
+    (dconf_current.results[index].stdout | trim) !=
+    (lookup('ansible.builtin.file', repo_root ~ '/' ~ item.file) | trim)
+  changed_when: true
+  loop: "{{ dconf_dumps }}"
+  loop_control:
+    index_var: index
+    label: "{{ item.path }}"

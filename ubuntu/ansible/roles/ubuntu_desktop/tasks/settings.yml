@@ -1,0 +1,9 @@
+---
+- name: Apply GNOME and extension settings
+  community.general.dconf:
+    key: "{{ schema_paths[item.schema] }}{{ item.key }}"
+    value: "{{ item.value }}"
+    state: present
+  loop: "{{ dconf_settings }}"
+  loop_control:
+    label: "{{ item.schema }} {{ item.key }}"
